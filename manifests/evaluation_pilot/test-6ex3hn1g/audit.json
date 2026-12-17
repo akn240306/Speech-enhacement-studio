@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "n_rows": 900,
+  "n_unique_keys": 900,
+  "n_saved_run0_wavs_checked": 180,
+  "n_rows_independently_recomputed": 900,
+  "maximum_metric_difference_db": 3.907985046680551e-14,
+  "cases_with_varying_repeat_output_hashes": [],
+  "method": "WAV readback + decoded hash + independent float64 dot-product SNR",
+  "no_extra_inference": true
+}

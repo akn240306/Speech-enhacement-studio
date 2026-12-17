@@ -1,0 +1,16 @@
+{
+  "features": {
+    "stft": {"sample_rate": 16000, "n_fft": 512, "win_length": 512, "hop_length": 128},
+    "context_radius": 2,
+    "log_floor": 1e-7,
+    "std_floor": 1e-4
+  },
+  "model": {"hidden_sizes": [128, 128]},
+  "seed": 0,
+  "epochs": 10,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "patience": 3,
+  "max_seconds": 900,
+  "num_threads": 4
+}

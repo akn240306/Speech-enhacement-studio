@@ -1,0 +1,6 @@
+{"epoch": 0, "online_train_mask_mse": null, "train_mask_mse": 0.15317939421388202, "validation_mask_mse": 0.15688821272338713}
+{"epoch": 1, "online_train_mask_mse": 0.08082272047421184, "train_mask_mse": 0.06353007349271625, "validation_mask_mse": 0.12813339962128828}
+{"epoch": 2, "online_train_mask_mse": 0.06087278614098755, "train_mask_mse": 0.05653723017028528, "validation_mask_mse": 0.12392397162674654}
+{"epoch": 3, "online_train_mask_mse": 0.05556633850515685, "train_mask_mse": 0.05262490162513448, "validation_mask_mse": 0.1251761598848584}
+{"epoch": 4, "online_train_mask_mse": 0.05257191357492814, "train_mask_mse": 0.051012697379758956, "validation_mask_mse": 0.14615987527337143}
+{"epoch": 5, "online_train_mask_mse": 0.050373415657542456, "train_mask_mse": 0.048671022253493165, "validation_mask_mse": 0.13351990402748357}

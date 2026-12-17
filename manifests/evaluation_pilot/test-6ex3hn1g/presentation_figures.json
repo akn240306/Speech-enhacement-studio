@@ -1,0 +1,6 @@
+{
+  "source_summary_sha256": "69fb8fc3a6a349bd3968f456fffdedd983b624416a5ee7f84f436021ec407294",
+  "figure": "output_snr_by_input_ordered.png",
+  "figure_sha256": "6a2919635d63236de5c2201dfcddd75bdcfae9385e4b3a8e85ea8065dbd9484b",
+  "change": "Display order 0,5,10 only; scores and benchmark source unchanged."
+}

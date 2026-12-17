@@ -1,0 +1,14 @@
+{
+  "run_id": "test-6ex3hn1g",
+  "files_sha256": {
+    "run.json": "6955ded8a350912f03f576763f53079fef108841bc3c7ab3e24c8b1a755d6891",
+    "summary.json": "69fb8fc3a6a349bd3968f456fffdedd983b624416a5ee7f84f436021ec407294",
+    "audit.json": "7d86b383d8a0b2e41422af3ffbe2b729e3c0f6f7b29126d2ab1213b5019118d2",
+    "rows.csv": "952e2c00c7dbf2af88b9913dd5fcf117fa571222ef120d7bd441358e29073e2b",
+    "frozen_config.json": "aa4429b8716cbefb802f5b6522fe53348df070da49df5b2e06499f0dbdda7ffd",
+    "outputs.json": "3958d29ec1644d8aed06695caa269687c752c755a7abe91bae62232a7977b79c",
+    "facts.json": "0419c7065023dd7052bd99440dfca71dd355e73ab517f099a39975564b2396e5",
+    "rows.jsonl": "630b3000c4c2e468356e6f69102a787aa82668e78f558f4da0bbbd5eea0a5a04"
+  },
+  "audio_and_weights_included": false
+}

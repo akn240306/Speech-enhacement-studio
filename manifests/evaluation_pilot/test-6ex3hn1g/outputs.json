@@ -1,0 +1,1442 @@
+[
+  {
+    "case_id": "test-000000",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-000-noisy.wav",
+    "file_sha256": "d267aa4d1a8c8bee0cff33be24f87d642563c3a022a976f757f9a66e00002f89",
+    "waveform_sha256": "02043e1bdf6a57d6bf15304ea86bd4ca367b1f36b083963ae926ed899ba54261"
+  },
+  {
+    "case_id": "test-000000",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-000-spectral_subtraction.wav",
+    "file_sha256": "ae31a160a77596dc4388f316fb63f545d668a7c7a39f68ca42ec3ad5797aa264",
+    "waveform_sha256": "7ee261232160f041970deddbd414fe4a3fbe7f38ae3a25c794482a6c582998bb"
+  },
+  {
+    "case_id": "test-000000",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-000-wiener.wav",
+    "file_sha256": "341ad9258671a4402d13d280ba3f212cdd5c4f7851674f3e5595e2c0410b06dd",
+    "waveform_sha256": "a1d1a63251da40a515278317445e836ac8a0d9f42f662c7dda00272b9a323ef4"
+  },
+  {
+    "case_id": "test-000000",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-000-neural_spectral_masking.wav",
+    "file_sha256": "9c71b333c5e6c3a7920a4b61aa48c0718e729167e233dad2c50b6bcd6c8e3625",
+    "waveform_sha256": "0010edb5de72be4972b160550f6cb418b3357490f6f1d49d76b02e74814d268f"
+  },
+  {
+    "case_id": "test-000001",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-001-noisy.wav",
+    "file_sha256": "bac249fdc2224b1104f8d6dba8cac59142b095b61a43729d52da8a3290ea8e19",
+    "waveform_sha256": "9fa90939e4c230b2750216dd946294c1b8621095af830909b1ba6e0511d9c22d"
+  },
+  {
+    "case_id": "test-000001",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-001-spectral_subtraction.wav",
+    "file_sha256": "d402a961b26913cf45c667d9fae6cf25a590780ca4872e4c9c11754704965174",
+    "waveform_sha256": "7afe6784ff96140031530094738ed969d9db58a083a9483ba1805a82cdd8faea"
+  },
+  {
+    "case_id": "test-000001",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-001-wiener.wav",
+    "file_sha256": "0eeb55375f31e09b4daff72df26fab34d8d6d177eb195aec0d772149dfdbafc6",
+    "waveform_sha256": "e0f2f01e2c5d48398ac9bbee85e8071219ee7fbf617cd392964acfc00a98b4a5"
+  },
+  {
+    "case_id": "test-000001",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-001-neural_spectral_masking.wav",
+    "file_sha256": "692fe694c9109663f798f20fbc872d77767981388c36390877709cda9db4c6c5",
+    "waveform_sha256": "460d7ed2c3a65e495c474a4de6a186c0a228fddb92b831e6e9df66a91b6934ba"
+  },
+  {
+    "case_id": "test-000002",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-002-noisy.wav",
+    "file_sha256": "185c4bf483370a5e3af9d7769460c9e1237c5a88f8039588553766c553b05262",
+    "waveform_sha256": "72cb301e7239c0aa2f63c4da34d3f98eda132ea19781017c7fab8f8db1aca7f8"
+  },
+  {
+    "case_id": "test-000002",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-002-spectral_subtraction.wav",
+    "file_sha256": "3f6a0e25a8926e68e817a384c7dcaa7280a27b2e55735b51167c9cf41a90f389",
+    "waveform_sha256": "5d618e75e39da0baf76e287347e05721c73e6ceca2dff3f6ef245aed6fe87112"
+  },
+  {
+    "case_id": "test-000002",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-002-wiener.wav",
+    "file_sha256": "554b7459496c7999120407b69f6db08d5ce08c14344f2cb87b7ec0778cb713d6",
+    "waveform_sha256": "4004a883a2b21642f15efee5a50a99f7b3b51522b05b0600f61633fc9187d69f"
+  },
+  {
+    "case_id": "test-000002",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-002-neural_spectral_masking.wav",
+    "file_sha256": "16b73d51466a4e27e4f1a22db747134a22caf1e26eb009832a6307435429f6eb",
+    "waveform_sha256": "5d0469f1c445d8e27d1e4ddcbc44f5deefc6633a6e0d075f5f107bc3f46f65d8"
+  },
+  {
+    "case_id": "test-000003",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-003-noisy.wav",
+    "file_sha256": "bf584413268d7021b35c944243dd469ee5de3cb4b5202cdd46a5458a7331cc01",
+    "waveform_sha256": "a5ba77dc1431415811732f3ede3076dade6bcbf69a5d1e38eb6e6d04d71469b7"
+  },
+  {
+    "case_id": "test-000003",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-003-spectral_subtraction.wav",
+    "file_sha256": "23c1f2b1ffcbdd71b18ba3f9d6b6aab6f4390d3eb6a2a66d45671d911e0e411a",
+    "waveform_sha256": "cb02457af32caa949e6381d425ee02f9ecaaa8b57eafd7c7723974defd71eb50"
+  },
+  {
+    "case_id": "test-000003",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-003-wiener.wav",
+    "file_sha256": "f97aca60c8fbdeaf1d636fa02cf0dad8be1268a3afa28fd5d09b5c3cc8b3af91",
+    "waveform_sha256": "073600175ee176210a3c3ed91c4afa7009bdbab76d8a6e1423728e11a9a54e08"
+  },
+  {
+    "case_id": "test-000003",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-003-neural_spectral_masking.wav",
+    "file_sha256": "a31436c16a04905ab11527c633edaf303a8c794e611ef84b5bd26fa0f82f9336",
+    "waveform_sha256": "f27e3e958585ce04a5cf6e6e52ddbcf01659e549cc6034aef092846c4e5fa3c7"
+  },
+  {
+    "case_id": "test-000004",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-004-noisy.wav",
+    "file_sha256": "e0b611864917f2f937f1af2e90c69b730b5716a18f9461a0976a9f81460e10d1",
+    "waveform_sha256": "0ca76a9af306048b599fccc0a56ad79fd41dac01d037520997c6af1b64f34a92"
+  },
+  {
+    "case_id": "test-000004",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-004-spectral_subtraction.wav",
+    "file_sha256": "888d1eb125db333bc6966e0fcddabc38929d7c1ea8d446a543314e1bc961ae0a",
+    "waveform_sha256": "188aaf851796cae9bb685a90cd3995c4eb3d1354dc325ad6f4ecead373e82621"
+  },
+  {
+    "case_id": "test-000004",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-004-wiener.wav",
+    "file_sha256": "d5035ff11b7fb65332292a1d3cbdce5223b09ca7e55086da6ea92f9875bfca93",
+    "waveform_sha256": "deb0a34a470972a3cf68768342042dc10175e8761fa9b4fa7d9bcbcf3dcbc852"
+  },
+  {
+    "case_id": "test-000004",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-004-neural_spectral_masking.wav",
+    "file_sha256": "5679750ddb0b1a10b3548b1925f0e6090c61d72ceaf64971662c13c725fcdf50",
+    "waveform_sha256": "c7241820c39f77164db3d21a95e8afd2e905028185447794f9c5cf5d4f6024f1"
+  },
+  {
+    "case_id": "test-000005",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-005-noisy.wav",
+    "file_sha256": "b0deb1c656e6460b933619da08a10b1e58e49bc519b644e4834135778e3d839f",
+    "waveform_sha256": "56c8d3b6dbe25cdc3ff9df31cdf0b717144d052a32ec9f7edc42e0954945699b"
+  },
+  {
+    "case_id": "test-000005",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-005-spectral_subtraction.wav",
+    "file_sha256": "0043008db344b2ceee813648abb2a225ced12cc44d349173492805d553abeef4",
+    "waveform_sha256": "fbe375bcc3dc6cf56c9ba66b80498483a579a617d03bdde8e69fb6d79a514c60"
+  },
+  {
+    "case_id": "test-000005",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-005-wiener.wav",
+    "file_sha256": "f268d6bcb85f538035851434265b5004e491d59abd6b4b57d8ec44aae89468d3",
+    "waveform_sha256": "278c1fef964c7a291d1e505606354b9b830b97a47731d0f87958c7590cb0aa62"
+  },
+  {
+    "case_id": "test-000005",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-005-neural_spectral_masking.wav",
+    "file_sha256": "e3367cb9ce0bcfe75518efc3095565552ce4bbd52fce1934bda46286fe001d2c",
+    "waveform_sha256": "2272442eedbb23e358eddf0233c466fdc1cec27ca7b4bf922da7253e9cbce9e6"
+  },
+  {
+    "case_id": "test-000006",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-006-noisy.wav",
+    "file_sha256": "3600641aed0a3b9f0a62d2419e1928ee2798e5dd5d612b295a4a31f527cab4f6",
+    "waveform_sha256": "fdd2d1ffa4b566b533b601685527763d41c4e001d5fcefb83d68671a621f0bc6"
+  },
+  {
+    "case_id": "test-000006",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-006-spectral_subtraction.wav",
+    "file_sha256": "1213829e3bddf972ffe9df6d18a5faf87cfbe2de44cb777bb5ebd91d0003f889",
+    "waveform_sha256": "471c058a1c286da9368a23dbc8281bdd8b630efecd7ebc4bc35533f29b9ab04c"
+  },
+  {
+    "case_id": "test-000006",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-006-wiener.wav",
+    "file_sha256": "751a25cae89512ed9764c65988f14fd50be0d256583384e21bd12d3987868b77",
+    "waveform_sha256": "a0a77ec38a0e17e416c1f72f0b145c99523e7f5a6dc07a02ab97b4a7d66411bb"
+  },
+  {
+    "case_id": "test-000006",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-006-neural_spectral_masking.wav",
+    "file_sha256": "74387234aa7fcef1402055fb02cc0e96fef7fd17b9980b54e1ce0d60e42bb8e6",
+    "waveform_sha256": "43e4b0940f13cf49573aafe0622db2cd9477be731aee39dd336a66bf9d139e1f"
+  },
+  {
+    "case_id": "test-000007",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-007-noisy.wav",
+    "file_sha256": "2cccfd25fcf786d9ce5371a967f7bd065bf80255eebc21224f4d0a02f5320dbc",
+    "waveform_sha256": "cec8cd10099749fe0a5853cb309ed0c90952285741a3784203a6003a1bd31ba1"
+  },
+  {
+    "case_id": "test-000007",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-007-spectral_subtraction.wav",
+    "file_sha256": "3d0fafaceacd710eb819f14939a7dda70a7952cfa5418846f86ec122d48b214b",
+    "waveform_sha256": "4240434bc3efedbf906d9289a1fc4e858f63c31aa828bbf34a30ff0da56b06b9"
+  },
+  {
+    "case_id": "test-000007",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-007-wiener.wav",
+    "file_sha256": "ae7934e81a579613f0cf261dac3f8f98b031c0b31bf4504e722d4d952e379577",
+    "waveform_sha256": "23b0d78f34bacef2c3445e3ef9eba88df52e0d5b18091e1e19c54f856b4f741b"
+  },
+  {
+    "case_id": "test-000007",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-007-neural_spectral_masking.wav",
+    "file_sha256": "4b610d177ebc5cd00f1f8f951bd1139f10aeed3c5fb19f14d9d45a8ca2171a62",
+    "waveform_sha256": "44d3e51a746f082c8994807841a469d6af3d54d43dccdc1c8478821f02f59fc5"
+  },
+  {
+    "case_id": "test-000008",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-008-noisy.wav",
+    "file_sha256": "816c0f4b2d2648d0618f5602dd4a9492d2a68de95ca62bd7558b54a2228c27f9",
+    "waveform_sha256": "543702face312aedeaf312fd37f568e3af97f030399bf0f1c89084304bde3033"
+  },
+  {
+    "case_id": "test-000008",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-008-spectral_subtraction.wav",
+    "file_sha256": "7002e3e0fac59d4329cc2fd5aed917c4c7fbf159192f2b7b1778585082993bf3",
+    "waveform_sha256": "6d9702cdb66741b2abf15da2c2a9a726b360f0c737169aa252b9ff7cbcab3918"
+  },
+  {
+    "case_id": "test-000008",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-008-wiener.wav",
+    "file_sha256": "951f2c747e708d5c0f219083f037a0374d5a214f21dd47b38b98a5dc7be1a97b",
+    "waveform_sha256": "85dab2cf0a3da7d6af53bc3f2bffb9297eaff8e9d03e24cb51eab1d2bfb97240"
+  },
+  {
+    "case_id": "test-000008",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-008-neural_spectral_masking.wav",
+    "file_sha256": "ba5db57367d733d01f19d1278dd7d1df58c6e67227274d55dc186632e4392fb8",
+    "waveform_sha256": "9188cee92aafeacad81ce5c3b556a0a7875206cd3d51625bc71bde72af3c339f"
+  },
+  {
+    "case_id": "test-000009",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-009-noisy.wav",
+    "file_sha256": "2beb6e7c46671073feea335c940705b364d0c63ea868c1ad875441516d0102d8",
+    "waveform_sha256": "67246e0ef0280174f2b71a695117f1f8ad2f6dc81750aa623c3d440e69169e32"
+  },
+  {
+    "case_id": "test-000009",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-009-spectral_subtraction.wav",
+    "file_sha256": "4c58fb6cd31c175fb759789dca3b0501118b4328117af58183dbb385c189133f",
+    "waveform_sha256": "8fcf9e01647ff13f68c5e351de586c9d062734972183b1e576ede71f71b7e5de"
+  },
+  {
+    "case_id": "test-000009",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-009-wiener.wav",
+    "file_sha256": "ef3ce98fdd3f516730c76b745c8a02cd97e42c0b9f82c5d342e0da369ff94a37",
+    "waveform_sha256": "382fa6aced799138a01c1fa05b4b1316b5e2a43d27c16e12ad02437f1091aac2"
+  },
+  {
+    "case_id": "test-000009",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-009-neural_spectral_masking.wav",
+    "file_sha256": "e3c630e1ddae4590431fcec215cadcfa45f018acf5ab652821a8a0fac654fe9f",
+    "waveform_sha256": "c41f74b5f5caadaa26a46821851c5a56629d3f6a75d32c2aed163704c63d18fd"
+  },
+  {
+    "case_id": "test-000010",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-010-noisy.wav",
+    "file_sha256": "b1349b907a1f8bffd52fe6c6513db7c106be5a394499baedde696759b1744378",
+    "waveform_sha256": "9346ccb0cbded8be658d3e70d5e876c1c8fcc5fd466882bc47dea6050b04a44f"
+  },
+  {
+    "case_id": "test-000010",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-010-spectral_subtraction.wav",
+    "file_sha256": "b81b99c2cb31a7ae2976be19df5b946acc780c51477e6a6f9d8438de4c9e9ef1",
+    "waveform_sha256": "6f6d961d5a33e287cb4819c54071c41ce86f8fd514b34fe9dc79289eb084230e"
+  },
+  {
+    "case_id": "test-000010",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-010-wiener.wav",
+    "file_sha256": "2508b7b4d60dd25bf6b33f092dcb66f4429121d1b81bebe1063cc055e8f2dfee",
+    "waveform_sha256": "45c7c6527019fadf89f789866310c7cfd7cb50474fde286c8c49ddb21dcb8b92"
+  },
+  {
+    "case_id": "test-000010",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-010-neural_spectral_masking.wav",
+    "file_sha256": "58f57746d2ee6600b18be7ec19348b1b1745342273ebbae4db2895e8834540d4",
+    "waveform_sha256": "397d53676782e28965bdea3805ed92ffea095895fbb0352ef42aaac890034faa"
+  },
+  {
+    "case_id": "test-000011",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-011-noisy.wav",
+    "file_sha256": "76b53742bdbfd6ca93d1cc22ffce1ae0b12fd88e848f1337a8ff19b922fe1b34",
+    "waveform_sha256": "dab5bcf5938db1128e1cd676844c45a4abef5daebc11e2a0146c5661731fbe83"
+  },
+  {
+    "case_id": "test-000011",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-011-spectral_subtraction.wav",
+    "file_sha256": "a0277fe786062e4e41b621b9b3998f537c3781b18a6f3b0d3861ea159a0064f5",
+    "waveform_sha256": "e92acd6c2faeac5bbdc6739de379626f3fdfbcf8739fcd3ee9eca0c0d769bf5d"
+  },
+  {
+    "case_id": "test-000011",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-011-wiener.wav",
+    "file_sha256": "e8b7e2f03bc3dcb03e824dd590956a0bec09ffb137bf1707ecdf43de98a281bf",
+    "waveform_sha256": "a5774196881aecf87c7d36465e88ea4a79257c309a5d988dba15e90d66cbb18f"
+  },
+  {
+    "case_id": "test-000011",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-011-neural_spectral_masking.wav",
+    "file_sha256": "cc84ef5177bea7e183120cc97856bc6f23f833559a303476766d6873dcceddd7",
+    "waveform_sha256": "58ffb514e2ec18a05f62c6ce252aac262977349edc50229e7c556f07f9f73393"
+  },
+  {
+    "case_id": "test-000012",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-012-noisy.wav",
+    "file_sha256": "ce75806b593c323f31254052d28881aa32bcf81343f9e84bf0318912c43cf4d8",
+    "waveform_sha256": "4a510fce91114e2263dabc2c5d343292330571239b5e8360b088a99889ebdb8a"
+  },
+  {
+    "case_id": "test-000012",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-012-spectral_subtraction.wav",
+    "file_sha256": "c3e376a5a740d2856f2636f6c6df6c3b4d14d4ba291530b6fe8e63761551f66e",
+    "waveform_sha256": "56b237de6bd5879cefb65c9901c4aa1709b4685f92f95c7ac4f56a225863ef52"
+  },
+  {
+    "case_id": "test-000012",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-012-wiener.wav",
+    "file_sha256": "1aa82fc2f10f31be4dae42ac5c907882413e56dc72f8664986c3a81da6d15ce0",
+    "waveform_sha256": "ea851a92bc7b628d7732c7ab9cd7c8436556edfcf322958e71c742d82c876178"
+  },
+  {
+    "case_id": "test-000012",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-012-neural_spectral_masking.wav",
+    "file_sha256": "218ab846fca2b54ab48f4f7726137af22a7217c0cabcaec8927473a3861f70fc",
+    "waveform_sha256": "45001bc0d5549f17f16dea56bd380bd1ff1bbd1000a348568904334bdc1df0e1"
+  },
+  {
+    "case_id": "test-000013",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-013-noisy.wav",
+    "file_sha256": "2e43b40a62d9ff8d594fae2125934e597db9db442c7d1150bd5005eec6e1b1d3",
+    "waveform_sha256": "3b5b91cd9f945d4a0a5ccca4067c131fe9e5963501a6237d667ff822ab53145b"
+  },
+  {
+    "case_id": "test-000013",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-013-spectral_subtraction.wav",
+    "file_sha256": "c5714abf4903fd858d3b9ffb5f80a34412f1c136cf9efd6cd10568336d078638",
+    "waveform_sha256": "4c0e5ed30a8750ec42007dd1e8ad1a5980cb1f6cebd05a22ba540ee9f935b7b9"
+  },
+  {
+    "case_id": "test-000013",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-013-wiener.wav",
+    "file_sha256": "7503d18de15f0e08cd41e0a23de5e387a2fa8c78d90ac83e73f647b2de55d3bf",
+    "waveform_sha256": "562b9d75a8fefdf6fdd6927984f8742d4126b14f9b033565e129f497827946f8"
+  },
+  {
+    "case_id": "test-000013",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-013-neural_spectral_masking.wav",
+    "file_sha256": "19c3ea716dcab38c77b137d3edbf763dfb6308df10bb62155830bb6d17f3fd08",
+    "waveform_sha256": "12eb359ccc8a3e78111023e9807c951cefd882712279850f8f1151002a83f00a"
+  },
+  {
+    "case_id": "test-000014",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-014-noisy.wav",
+    "file_sha256": "e7d287824c8be74e06b9fb47ae0fa1780fa6deaa9d29982ddf94916ccf1ea256",
+    "waveform_sha256": "fff9e442fd1cc47772cc37f693e4673b8abe2f0986ebf29c53584cd325863dd6"
+  },
+  {
+    "case_id": "test-000014",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-014-spectral_subtraction.wav",
+    "file_sha256": "6eb0cd0bcd8a5941450ed8734520aba5eae8a7f59de076b8c194e5ce9490e4f0",
+    "waveform_sha256": "3f4c5ec9d90e7228ce27f7ec9026e524e7435017da8381f741b24d3e1d0dbc02"
+  },
+  {
+    "case_id": "test-000014",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-014-wiener.wav",
+    "file_sha256": "5139df8addcd16835e682fd9bf5558027ddb399812cdc07e1b0f657c23d5f664",
+    "waveform_sha256": "b5aae3f4e127f3213870560f65a998fd83d9ebdb605d97c53096964705205172"
+  },
+  {
+    "case_id": "test-000014",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-014-neural_spectral_masking.wav",
+    "file_sha256": "aa8cde6d652b51823f26fb633d122476461a007b03e706bd6721bc99497c49fc",
+    "waveform_sha256": "994fe651c83ae744416d0f95b3835b0bd3e580972335706b2722f638fedab67f"
+  },
+  {
+    "case_id": "test-000015",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-015-noisy.wav",
+    "file_sha256": "10dd102563948c4c41102a763908ef5ae98ec9b63cf52bc8fba6acf965aa0f04",
+    "waveform_sha256": "c5235c1c888f18151e968a89432855e95b4f14912f26ef28846f878b18b7e8e5"
+  },
+  {
+    "case_id": "test-000015",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-015-spectral_subtraction.wav",
+    "file_sha256": "d11c902c7fdfdeff7cd14228145629c449f7e949181c9196c038c327cf06ec95",
+    "waveform_sha256": "b292595b57fa3d4e8d66cc28c67d3520639f3f33b837f57e8b6c479f196c92c0"
+  },
+  {
+    "case_id": "test-000015",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-015-wiener.wav",
+    "file_sha256": "b0531ea4e6393a65288fd46f35b2e8c32aa461c6a20b0f1f8f51cf2b1c3f4f93",
+    "waveform_sha256": "833d513627652a30a9c01db41f1a795ff5a86b0d3b99bde348dc77b2ae2ad01d"
+  },
+  {
+    "case_id": "test-000015",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-015-neural_spectral_masking.wav",
+    "file_sha256": "023a0079e970c74db7099cb2f164ddc8d3bea20ebd637b64e9cef1ddd478a747",
+    "waveform_sha256": "86e9c40d3fab51d09ff352de54c8f6db6d4677e6dd6876fac6fffbf619800bf5"
+  },
+  {
+    "case_id": "test-000016",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-016-noisy.wav",
+    "file_sha256": "46102c2c78da61b988c4d195d2b5378bd5cce04ae8c82949bafa020379355355",
+    "waveform_sha256": "25a811e7835ca0fdb6c6be787cf63afe2100aa19bbf8487cbd3af5f515893b17"
+  },
+  {
+    "case_id": "test-000016",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-016-spectral_subtraction.wav",
+    "file_sha256": "96541f7cd915307be7d8b1f41645be946ac0a365c067510cd7a26f373323a2e9",
+    "waveform_sha256": "7b7bb54a433ca214b263c4b90ada5719fc87160b70ec8fb2ebb010c25a8f7ba7"
+  },
+  {
+    "case_id": "test-000016",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-016-wiener.wav",
+    "file_sha256": "35d0a8463e0c12f1a58e1e0ee3e8d93812e5e1e15cbf7551af21d01ba890c879",
+    "waveform_sha256": "cc54eae37cf328928d8addb6d7f2330ae0fa25d91c1a3f72ccee92a33725168c"
+  },
+  {
+    "case_id": "test-000016",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-016-neural_spectral_masking.wav",
+    "file_sha256": "73c8e11b0ab5ed3a0595490373382c2c03cf2773f9c05a60d8c0b4ede6ca221d",
+    "waveform_sha256": "72b028fbdcbef7bb8b258f7dbab24f80e4d576836d5cf2a2e6df9bfdc3881520"
+  },
+  {
+    "case_id": "test-000017",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-017-noisy.wav",
+    "file_sha256": "6b6aa02bf5041e487f4608d0f1e437722050f828b546af7618b35cd6ca632f47",
+    "waveform_sha256": "ba2f5fbbb5cec9131ebb24149eea5db41bb2a9072885099724df8be54a94a5f0"
+  },
+  {
+    "case_id": "test-000017",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-017-spectral_subtraction.wav",
+    "file_sha256": "49c0ffeddbddab6573ac51d38047c3c58124592494c3b5e7452f73e64f1a94ae",
+    "waveform_sha256": "0e46343cec2092ae3ea1aee46e01624ee194fe625484b870b468df38577afcbf"
+  },
+  {
+    "case_id": "test-000017",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-017-wiener.wav",
+    "file_sha256": "fbdef322678cfa3038d53364e6a1279803efa84e1b62a5c140ab768f928049f5",
+    "waveform_sha256": "b101cfe4ae24b91a8b60e5bd384b950749ead5bd6d03517defadf52fe72b5e49"
+  },
+  {
+    "case_id": "test-000017",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-017-neural_spectral_masking.wav",
+    "file_sha256": "b5d56ca3e82c4e83cb10daa110e8225fb5cb712a10d9bf2680251ee21179415f",
+    "waveform_sha256": "6501363c1c3bf8ee3626272c9515f81d246b89d30558410f209aa640e0c73699"
+  },
+  {
+    "case_id": "test-000018",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-018-noisy.wav",
+    "file_sha256": "9cfde1808fdd33dcb07fbf65c70a99f2f9f689479c06e987d4c8b76bd6c88514",
+    "waveform_sha256": "778160671b03b123a9182f3ef1cc417a2760fe2cee9b23e2beaab7b049719bc6"
+  },
+  {
+    "case_id": "test-000018",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-018-spectral_subtraction.wav",
+    "file_sha256": "b2fd43ea554c77a7366d7d3ffe6683272bac9c181b72c17310d403ff2202b059",
+    "waveform_sha256": "4d37285b75076ea08d35abceb340f9f0fca986b8de7a1db673dde6b873133454"
+  },
+  {
+    "case_id": "test-000018",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-018-wiener.wav",
+    "file_sha256": "f2e39a323a7b1647dda0e827d66f5782201c62515a008e04897a11db95771ef9",
+    "waveform_sha256": "d10551f9221bd5443eeaf1da4959f6378c32a2ff7f1c39c1fc5adb98d5c132ab"
+  },
+  {
+    "case_id": "test-000018",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-018-neural_spectral_masking.wav",
+    "file_sha256": "8bf9d2948a32457a76abcb4df1eae372e899add65a1ce8d7bde0d6eefa93345f",
+    "waveform_sha256": "b0bd865a32155afe19dfa307a9bc5adbe3c5995b64d47d911f5eb82b751df742"
+  },
+  {
+    "case_id": "test-000019",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-019-noisy.wav",
+    "file_sha256": "0e44a8999c943a4e5aeb38f5c569167f1bdce091f24f4b80918d6e820bfa9fe1",
+    "waveform_sha256": "46062a5b3d138e1677c67974f8e3da8f62477fde8afc200d7f440a8e7a01fcc2"
+  },
+  {
+    "case_id": "test-000019",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-019-spectral_subtraction.wav",
+    "file_sha256": "10b3bde6df995010cf5957ddeee80354dc1d1ba9521ccb09e90644200363a651",
+    "waveform_sha256": "28e8572853df9c515797ea8a6ee620f19b4d2647ee7539c7b947ac5eaaed1bf8"
+  },
+  {
+    "case_id": "test-000019",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-019-wiener.wav",
+    "file_sha256": "04386731e5286f8da496ce0859eb287ca67d529c0839c62510c4a5b5a56ec4f9",
+    "waveform_sha256": "34ace44dcb4ebb7ee70b63fe52f2f52ad7d7d13420ac12658391976c1c8593a2"
+  },
+  {
+    "case_id": "test-000019",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-019-neural_spectral_masking.wav",
+    "file_sha256": "48e72053b6bee916a51ba7cca5bbe43d7e7b70e8c9164cdcc4632f2e15c14541",
+    "waveform_sha256": "9de5c0da4e5dfee116ec1a453c271e79e687c9b3ae8c990c6c962df692cd1a12"
+  },
+  {
+    "case_id": "test-000020",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-020-noisy.wav",
+    "file_sha256": "52f13609a92cd190cc30fad8f9e9a44896b494dd0e4939cd9701855f37e5af32",
+    "waveform_sha256": "5e694529df8320bde237c92f0056d36af7da71ed348b923a49009456c5836e3a"
+  },
+  {
+    "case_id": "test-000020",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-020-spectral_subtraction.wav",
+    "file_sha256": "b16a14f43b1b1c6400decb59f4414cb13e4a844c16ad92c29fbbb486db3230c5",
+    "waveform_sha256": "929e738ab4e36d2e8dd7699a6b14e430440f641b66b4c34322576162010b20d4"
+  },
+  {
+    "case_id": "test-000020",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-020-wiener.wav",
+    "file_sha256": "0651251bce6f5d9cb646bdfd0dbbf9552ddaf347a61ee5b9a4e759e5ae259aee",
+    "waveform_sha256": "b1a7f85d5cef4b1f47c7ae2e0a73e47cd5c80f400c8ca5d17754f8eb772039f6"
+  },
+  {
+    "case_id": "test-000020",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-020-neural_spectral_masking.wav",
+    "file_sha256": "b9da9b5b8ba2e30f434313828348792b0a8b715cd388c01a61c586b6930e8c5d",
+    "waveform_sha256": "0b807de1ca04b20ea64506f07ca2e97874db5492623320a006ea79d1d3765673"
+  },
+  {
+    "case_id": "test-000021",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-021-noisy.wav",
+    "file_sha256": "4e46589fb7aaf0238171c222f604353ff8a63c9128b4d170eded427b5d573044",
+    "waveform_sha256": "14818ecc896da1d69a8f31f684a2d5d7eaf89ca101cb0d49a34ee3e551bac65f"
+  },
+  {
+    "case_id": "test-000021",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-021-spectral_subtraction.wav",
+    "file_sha256": "35a6e18e7932f6d4d2fd941d0441c60a890a08d933a9c22dc6005b83c5d4bfc4",
+    "waveform_sha256": "fa306a228fde7d8f28b0b29076b68aa7875ce0668d399c2fdefdd92742742efc"
+  },
+  {
+    "case_id": "test-000021",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-021-wiener.wav",
+    "file_sha256": "cdf7d41d2deb60e7b63c5eb3cba4a639a6abf9b205b0b4ac6cfd7d27f38bb349",
+    "waveform_sha256": "7fcf7d1a3b6e2f865895cf71d6c9489996c623108d9001f83f1ff27c55ef74af"
+  },
+  {
+    "case_id": "test-000021",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-021-neural_spectral_masking.wav",
+    "file_sha256": "5f47a90f3d8ac0da7907693c3c6ebd7e7491a3f73ee76ec511072b01750e3b55",
+    "waveform_sha256": "dee9d7bb989a0858a5bbdc08a9ce947e7848fe6e91f9a91c3db38b7c1652c125"
+  },
+  {
+    "case_id": "test-000022",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-022-noisy.wav",
+    "file_sha256": "fa31b9cd17089a652b428029e505ff65a209f6781c28dd4242e87f39a81a341b",
+    "waveform_sha256": "b7b408e4ed35a35b14af2662cd4f51f0b559e33bee0bf42421b4dac10a5ce28c"
+  },
+  {
+    "case_id": "test-000022",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-022-spectral_subtraction.wav",
+    "file_sha256": "62a98bc1f4945fbce82617aa7d4061f94bfc16684144c0d25688684cce0f4c71",
+    "waveform_sha256": "3c2dc7196006bfb756444ad41d3e1487af42759fa1f882e52864e3946a917174"
+  },
+  {
+    "case_id": "test-000022",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-022-wiener.wav",
+    "file_sha256": "a0baf1d55bd4465f3d5d729c2f608d87c8cc2c2e9c703f3a18a51acef5817046",
+    "waveform_sha256": "44cce40b59703e014369f87b23e9dd8c4e541c9985db4b4eb883772ad9543c9d"
+  },
+  {
+    "case_id": "test-000022",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-022-neural_spectral_masking.wav",
+    "file_sha256": "1855ef109a52e33d7bece7597075a2a35f6fed9c329991b6b05df67336c28451",
+    "waveform_sha256": "10949ea85be009ddb298f38f4827d034a2ae104ff55fe45341a29012b55fd1a9"
+  },
+  {
+    "case_id": "test-000023",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-023-noisy.wav",
+    "file_sha256": "37e09bdfe2d8201ce0ef3d130037fdbf02ee80e1b24b27a68c7c8787c3e054e2",
+    "waveform_sha256": "411a8a0658e25f0c514933392afb7ca8cd96ede0658c9f14d3d93bc47a7589d7"
+  },
+  {
+    "case_id": "test-000023",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-023-spectral_subtraction.wav",
+    "file_sha256": "00b40b172a0d0ab5afc23971ec3bd40d5f5963fed14113428f8dcd5b940aa596",
+    "waveform_sha256": "a3b0910c73165621259aba61736605a56f95ab807459c5f733c9ffdd19877662"
+  },
+  {
+    "case_id": "test-000023",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-023-wiener.wav",
+    "file_sha256": "33718a7e74d069ee42a3c6c84799fd0b38c58f6496fe4b0ffbc5c8f1b7e4735f",
+    "waveform_sha256": "994b379f6204bf5ceb6da89bfaf51b497a4123b8425f0e750f7bbedcd6f22284"
+  },
+  {
+    "case_id": "test-000023",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-023-neural_spectral_masking.wav",
+    "file_sha256": "a5a739aabca4d6f216fc7b1d8baee971cd56ecbc36efc6ce9450327850c92bc0",
+    "waveform_sha256": "40866626224a160e182d2d29bdee88c516d924dcd9c4bc4c8f57446f2ee6d71b"
+  },
+  {
+    "case_id": "test-000024",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-024-noisy.wav",
+    "file_sha256": "84abe9c71e6821304839315942ebfa8a41958ef0d50766e4e9f7083b8467ae63",
+    "waveform_sha256": "1f0778caa609f3a99742623b23a7a47369df1d60b110043cdc2677f288e82514"
+  },
+  {
+    "case_id": "test-000024",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-024-spectral_subtraction.wav",
+    "file_sha256": "50f2ceec4e42fce48d16dab6272c5f3ef135fa9b4aff568507327c747e7ddc7c",
+    "waveform_sha256": "23f2e56177036e4f72d767fffe64cb9a986e650ac08ad91c2824a38cab6e31e4"
+  },
+  {
+    "case_id": "test-000024",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-024-wiener.wav",
+    "file_sha256": "98a6221ea096a18b2b3203ca061eb51f05cac1339019c87642df300432c34303",
+    "waveform_sha256": "02b2a8b774f222f63bd73e15850eee1c84ad3c398162a0a615933ab7101d95eb"
+  },
+  {
+    "case_id": "test-000024",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-024-neural_spectral_masking.wav",
+    "file_sha256": "aa4c145713d51d144d866b75edbcb268780e67b8e7d4fd7450952526baeb2d4e",
+    "waveform_sha256": "44169ce4f42bfa4d475bf58b7077492a57c250ee16cfd62e1fdf8be263844ad6"
+  },
+  {
+    "case_id": "test-000025",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-025-noisy.wav",
+    "file_sha256": "fb1b24fae6f484d40bd8c4169aa845d6b25904e6af755e7135b473a950b3baa5",
+    "waveform_sha256": "d590fc6e98b6fb93fa5faaa472bd542a7aa415f88c06a88141a92278155370c0"
+  },
+  {
+    "case_id": "test-000025",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-025-spectral_subtraction.wav",
+    "file_sha256": "e11c8005d78c1027a38dc70fd8b4f8690410a945d9a3fe23b6f6b6c2921c7034",
+    "waveform_sha256": "3f9d8dc9e64c93ddb5f152df56b9043fa5c2d612e439c81f7b63b2830afffeb5"
+  },
+  {
+    "case_id": "test-000025",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-025-wiener.wav",
+    "file_sha256": "1497682b6db5bcebdc543dfc2d9ba79049ffa7377465c0913744935ecc7cd767",
+    "waveform_sha256": "f76d1e3ecf7a63014e6f410077cc20f6ca2faa7df49224ae3881cda773e161f5"
+  },
+  {
+    "case_id": "test-000025",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-025-neural_spectral_masking.wav",
+    "file_sha256": "c1f984192d05460709176d720081cd31facaeaef18a6f1b35a0d5b7abba6765d",
+    "waveform_sha256": "0201fb9808a7fbaf0a726de69cbbecf703b55ef10635c03597b07ff2ae352cf5"
+  },
+  {
+    "case_id": "test-000026",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-026-noisy.wav",
+    "file_sha256": "df81d0a788088781d09327a1f1753d3049fd62b42815f14c71d6123e1a07da9a",
+    "waveform_sha256": "5de9777e1596a48b4850b085755bdb899e84919c85116089af193a33e583199d"
+  },
+  {
+    "case_id": "test-000026",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-026-spectral_subtraction.wav",
+    "file_sha256": "94572af0365242c3d0675deae81808218643a85e08306dd78d0de30387638d14",
+    "waveform_sha256": "c2fb7674911e0a003fb9796eb1f85d737816a9a91ecd77ddf052afa8361203f0"
+  },
+  {
+    "case_id": "test-000026",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-026-wiener.wav",
+    "file_sha256": "4f525be19d7a0fe06a83953fafb3363b1b43c5a81c2c212ec3d33b71ba0689a2",
+    "waveform_sha256": "54352b95cc15b4eda7cbdc41e58198757cee30d9c9f66c528bc6eb39428efe84"
+  },
+  {
+    "case_id": "test-000026",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-026-neural_spectral_masking.wav",
+    "file_sha256": "6a6d55aea2aa3c0a476c193d6db14d8b883dbd5f2a514416e9fbda3d3528eb8a",
+    "waveform_sha256": "0744642058efa43a5c328e11fee7ff0630d932a044a5b459733b666b970be655"
+  },
+  {
+    "case_id": "test-000027",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-027-noisy.wav",
+    "file_sha256": "6f1d7fd21044c8c6a356bc3d1fa5fd7ab8f29ef85a45e4273ce4ceb5b6296956",
+    "waveform_sha256": "59bd21b1ad4e2c5de6047dede34b259a0a6fa3f23075be0c3f24a4e975fe36e4"
+  },
+  {
+    "case_id": "test-000027",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-027-spectral_subtraction.wav",
+    "file_sha256": "6a10ea0e49d70af3f87e6e961f1f965406275e85295bc26710ce2dfc8bd5640d",
+    "waveform_sha256": "bea9a10166589ae0f8b65979a96f3487da9494af7bface1dbad0089e32cb544e"
+  },
+  {
+    "case_id": "test-000027",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-027-wiener.wav",
+    "file_sha256": "748db36113df96646f644e8c59129e2c8aa0d6d59bff355a70df2fa95530b025",
+    "waveform_sha256": "7c0bfe657589e00641a0b8f405a69644d3455b53a2a0502ddaca936346e228f0"
+  },
+  {
+    "case_id": "test-000027",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-027-neural_spectral_masking.wav",
+    "file_sha256": "e094e2051bce4e9c28c5c2b36531f8e49104a86bf64bbaf26e65d0e14c2254ac",
+    "waveform_sha256": "b6cf082b20f14a04c5859e118b2592fb7fdf669bd5adf397e492a2cf82d410fd"
+  },
+  {
+    "case_id": "test-000028",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-028-noisy.wav",
+    "file_sha256": "ce8a274ccfb4978aaa7bfe261d9b91171394a2ec2b571da52d092d2ff2002132",
+    "waveform_sha256": "f445ab6706ad2e8c92493aa0341ac98dc7db0fcf38d4682f5c430a80b3031d91"
+  },
+  {
+    "case_id": "test-000028",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-028-spectral_subtraction.wav",
+    "file_sha256": "f6f1a0dbd2099e3095b992a605f2f5d60cebd3a5e465e8432f72ce10546fd669",
+    "waveform_sha256": "49d5921d22d514790b2e3f9a98d1c3390f111f443e08299a40c8c23b7187aeb6"
+  },
+  {
+    "case_id": "test-000028",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-028-wiener.wav",
+    "file_sha256": "46a276dc86d897de22f45ef652865cd53784f7c514865040a2797500bc44faa8",
+    "waveform_sha256": "caaf330a2eabe757c295da62584b51e3a5483b64a64c57e01161b6b02007594b"
+  },
+  {
+    "case_id": "test-000028",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-028-neural_spectral_masking.wav",
+    "file_sha256": "4d6742a507867f8a03583ae91f3f8670d44f271018d40e8f82fe86fd73ec6e11",
+    "waveform_sha256": "c3f9d8071c0488752a5f76aad66fbea2d95be198c001d037cf7331aa6dccebd7"
+  },
+  {
+    "case_id": "test-000029",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-029-noisy.wav",
+    "file_sha256": "a86488c2f66ed577110430b45c10751ba6b11f0c49c41e5638599bd7fb98e612",
+    "waveform_sha256": "cc8c5f4d3fb06a654dc1c47ae4281d776909f054d89af80f3dff118290b87c56"
+  },
+  {
+    "case_id": "test-000029",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-029-spectral_subtraction.wav",
+    "file_sha256": "d16037d3210b491083b04191c54b5effdeb83b2c07ec9b4a03eb4baa1dbfce50",
+    "waveform_sha256": "04cc30700e4e3165abba3a8a3ff675c440b44a2b0ee1c9c0865f570aa27cebb8"
+  },
+  {
+    "case_id": "test-000029",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-029-wiener.wav",
+    "file_sha256": "a852f308cdcf3ac436d5eed3e9ac835c1fa66ba4f77891c2e8d02160ff2af6fe",
+    "waveform_sha256": "bcd0c57e116a2a19e5ab71038f247c04e9c78d65103381bb2b47125c20350051"
+  },
+  {
+    "case_id": "test-000029",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-029-neural_spectral_masking.wav",
+    "file_sha256": "a9d4e877dc07037abefd28913f62484985a2a2756d7105e3e186739fa1c5ce3c",
+    "waveform_sha256": "3bac1306de5a4af06849c6faf11274cd07e5a12b361503489e87ce7b1f5a7c3d"
+  },
+  {
+    "case_id": "test-000030",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-030-noisy.wav",
+    "file_sha256": "02408dbffb4c63d4b1e4c2a4169940ad56efc2b959555af8409a3dcbec70f35e",
+    "waveform_sha256": "0fbc941a180439d3e39bc8ac15721ec13293b4971467c0537a36d9358e0721cd"
+  },
+  {
+    "case_id": "test-000030",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-030-spectral_subtraction.wav",
+    "file_sha256": "01ba01955a6d1cd9a10936b575e8a46b6348754550d2cffa64e81b2affd228d5",
+    "waveform_sha256": "ceb6fdd90ad0f164421d7cdf09e9d6fb0bc8d32255c148bfdd0015fb3edfade4"
+  },
+  {
+    "case_id": "test-000030",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-030-wiener.wav",
+    "file_sha256": "4003c97479d1d1b8632870e34bf6e2e121e8cb126574800917630905368dfba0",
+    "waveform_sha256": "ce9c2cd7a3e804753c9184b7dfa5631aa5f6b2ba45fa7a69c0c7e8dedf59584b"
+  },
+  {
+    "case_id": "test-000030",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-030-neural_spectral_masking.wav",
+    "file_sha256": "e64885e7a22f51aeb4fd3887e492c8790de63b85c0dc6fc26a28d38352d6a380",
+    "waveform_sha256": "376ed9a048db7c453e349a4e73f0b58265180f94a93356e6e464ddef8656222f"
+  },
+  {
+    "case_id": "test-000031",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-031-noisy.wav",
+    "file_sha256": "e17bd1e3013ae60baa97aa883c37c2263ce45c0df74341f5b030f8094bcba8a3",
+    "waveform_sha256": "8d294521e77d09d04724d7c7dccea4bab89f77669910f7d16ba2868685609ba3"
+  },
+  {
+    "case_id": "test-000031",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-031-spectral_subtraction.wav",
+    "file_sha256": "72c0099286fbd884eb61bc3bf94b741fa6b68758dfdac3e2b45b2203074f17ad",
+    "waveform_sha256": "0869679b0cf0b7dc1835d7592142d959749c875bce3c525f5b6f4390abf78331"
+  },
+  {
+    "case_id": "test-000031",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-031-wiener.wav",
+    "file_sha256": "dd437acb2f92e87b9c48e8dacd52cd21bdf7fb59b3ead6244b2338566d350998",
+    "waveform_sha256": "0abceb88646aa9323b134db1c2bfd4218d94aa95f0c336f681fe3c206f6f8389"
+  },
+  {
+    "case_id": "test-000031",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-031-neural_spectral_masking.wav",
+    "file_sha256": "9b232a9bd77378dea005b1bec112fb50968438da64dc7a1a4704b4b8327d326f",
+    "waveform_sha256": "a03b36a0bcf87e84c351e9fb8d5be57da12f6d2b9ea00bb03297133a35dadbe0"
+  },
+  {
+    "case_id": "test-000032",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-032-noisy.wav",
+    "file_sha256": "0293516220daf4206678645b696acf1b278285a327ced3cdd01044bd430eb163",
+    "waveform_sha256": "b0b3a12ba90b967081eab0db7a11bc50b37cf8d61bad2281a2218e4c516933b8"
+  },
+  {
+    "case_id": "test-000032",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-032-spectral_subtraction.wav",
+    "file_sha256": "7de27f591e8d3bd8204ad586400ea133106ec82c52c121ccaeb48f890c645a4d",
+    "waveform_sha256": "9c3d25fd122994a97ab10ce95ef383c527d6d22741936af702e2573301cb1776"
+  },
+  {
+    "case_id": "test-000032",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-032-wiener.wav",
+    "file_sha256": "482576e15ae28cd1e74f3ff46b057aecc1186c407a665a45c658b017e6a7bbbf",
+    "waveform_sha256": "7730dd6701311d093e4dc8148d7ff63dd1a807dfca698e136c29008a834fc2d5"
+  },
+  {
+    "case_id": "test-000032",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-032-neural_spectral_masking.wav",
+    "file_sha256": "59ae18f6982b7e0ad9a3f1c37c7536166fd26feedd47bb1dafdb3d04bdd851f2",
+    "waveform_sha256": "f3aad1ec73f2bdb977ee07be8accadb290aca361b1a1b96abe927e32175d14f5"
+  },
+  {
+    "case_id": "test-000033",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-033-noisy.wav",
+    "file_sha256": "d8f0695a9ebc5fe7686ed2c1a945c50b55ff77a8f62d309127a5f780ba4d091f",
+    "waveform_sha256": "a45e9c14fb86619446a6dfbe50bf6607503bedd9cd9f2ec08f44d611994966cf"
+  },
+  {
+    "case_id": "test-000033",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-033-spectral_subtraction.wav",
+    "file_sha256": "668ff7db4eb723edad710ae1a0d0082f35c01e5454431b175f24195dacb35a88",
+    "waveform_sha256": "c7a8b7a778da140c866c393a606901e51af9bead77bd5c2cd3e334435be0da94"
+  },
+  {
+    "case_id": "test-000033",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-033-wiener.wav",
+    "file_sha256": "d1d9c8e1edaa62115ce3eac9ff90646f0a00399aa21f6a4494d889d270c7c165",
+    "waveform_sha256": "17d791ec5be79ef7230c60ffda01b3b15affe172fcd06f194ffb6b517a64330a"
+  },
+  {
+    "case_id": "test-000033",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-033-neural_spectral_masking.wav",
+    "file_sha256": "207f41b84f709e1a0afa8a9e07c98037131473ccfbc5d67cfa693466349a30d2",
+    "waveform_sha256": "0e07573a8aa58afece9e4c41f88cbe8f1fc26c0f96bb1e286012f6e301a0efa4"
+  },
+  {
+    "case_id": "test-000034",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-034-noisy.wav",
+    "file_sha256": "3fc1109089d355d3eb21fca7b91a0d1604a74f8bbcecce1782a3bf215d78d27c",
+    "waveform_sha256": "892fb1b18b590cd18d7c9f594ab482c556e7fe0295a321f9885d527338fc8779"
+  },
+  {
+    "case_id": "test-000034",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-034-spectral_subtraction.wav",
+    "file_sha256": "f8db26ad7561f4cf6c1421d3b7cf9f1c35c2948aa276e064408dcf3f2f165db1",
+    "waveform_sha256": "57c8bd7219ecf1b4e86e3b249d6e9fd11c5b605300c38df8bfd36a9309d9817c"
+  },
+  {
+    "case_id": "test-000034",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-034-wiener.wav",
+    "file_sha256": "23f09e3a6ae27ee7719909709f8239851a1aaa508a196fcf84aca3434bcb89fa",
+    "waveform_sha256": "4c3a73f8193a35ac2798ed1049c9853ae954f73ddcca177fccb258ce7f5bc477"
+  },
+  {
+    "case_id": "test-000034",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-034-neural_spectral_masking.wav",
+    "file_sha256": "84e1399716cf64c52b0a392a240b2e64bfe0658f29b1a8e967d9ce6210070115",
+    "waveform_sha256": "4eca06b3c4a080524c32ca0d70efad2306c487b5b4cf0b1b8d5092cd5c7b6be2"
+  },
+  {
+    "case_id": "test-000035",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-035-noisy.wav",
+    "file_sha256": "cf03e9c1103c3a9fb25ddbe8984c5f5a67220f7e938ea413e7e4ab1f9b8cd21b",
+    "waveform_sha256": "736397cb6746e3fc7a5406173a5450096184decd4a914556222af12843252f54"
+  },
+  {
+    "case_id": "test-000035",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-035-spectral_subtraction.wav",
+    "file_sha256": "28c696de3348df1ec88ec690118cc9ab4972f4268b425343acbeb341c4c2e95c",
+    "waveform_sha256": "2abc964952cfde070c0aab4ca3c4ae6898e91574d9605190aa5e587b837f8a7d"
+  },
+  {
+    "case_id": "test-000035",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-035-wiener.wav",
+    "file_sha256": "327a16b4bf3a3efcef71e003d6a312ca9f7b6ba0df59863da62790722c06baac",
+    "waveform_sha256": "52a4ce205fdf94113a4c2f41d8973694d3604958a893ca950e2de5262c169aef"
+  },
+  {
+    "case_id": "test-000035",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-035-neural_spectral_masking.wav",
+    "file_sha256": "c5d1880d59bf07fe5604bcc60151a363d1da8966e39fb07c15059e23dcb1a46a",
+    "waveform_sha256": "d6c52c768d2764a4917ef7c203cebdfa6c8d378d4868a2a79c06f7d4bafa379a"
+  },
+  {
+    "case_id": "test-000036",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-036-noisy.wav",
+    "file_sha256": "e6e4d4aed2c702144b0a15d42900181097a32e001d6b1226486c9a49fffbe957",
+    "waveform_sha256": "9ffa60a3d448524141e1d0e06ae5a7aa1bcdda3536dd9c8a807165a08ab6e428"
+  },
+  {
+    "case_id": "test-000036",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-036-spectral_subtraction.wav",
+    "file_sha256": "3b2118048e5305905bd00194d07b9f5cbecd3fa7f464ab7c159850c018204410",
+    "waveform_sha256": "90c92d7da85aa8d4e6420ceeadcb5a216fd8ee65d48d18014d0306b26c36287c"
+  },
+  {
+    "case_id": "test-000036",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-036-wiener.wav",
+    "file_sha256": "77d37d3fd6c6c51ecb6bfedefaf951336827da39aedfe15935d165300454ec01",
+    "waveform_sha256": "f3d765529071fe52a5a1bc2cb2cfe971ec99baa4b19b178f5cbfa1fb140d88fa"
+  },
+  {
+    "case_id": "test-000036",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-036-neural_spectral_masking.wav",
+    "file_sha256": "2d7e5064769d757957d1fcf0dd84d7ae26de15d2a282c3eef0d3f03107b59896",
+    "waveform_sha256": "3f33e51aed89a61afd53eaec8346e52739bde6025df54acac8b32e30ac87dbc0"
+  },
+  {
+    "case_id": "test-000037",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-037-noisy.wav",
+    "file_sha256": "433c728fdce3bc01ea2bb9cbd4ad571964f601cb0609132e4690a8215f8280ad",
+    "waveform_sha256": "28a004ddefcb6794b407342a3fb2a6f65dfc83aa29b15b7a9303e4bf11250208"
+  },
+  {
+    "case_id": "test-000037",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-037-spectral_subtraction.wav",
+    "file_sha256": "8282d68aff23b93ad0baf765c894e27e4c3f0e904c5bb21512ac10232f97f33e",
+    "waveform_sha256": "705bfa8fdc633352eab0b91c3d36fb9eab5ccc1acbb16f0f3691be472f41dddf"
+  },
+  {
+    "case_id": "test-000037",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-037-wiener.wav",
+    "file_sha256": "0e710c46f8f3bd9332acd18baa3fb680fb936573f7db713cd70ef43faa8a55b1",
+    "waveform_sha256": "4ce7d4ba7a672329acaf776198242018f8ad00d6160af131bd6ba7c88c5454c8"
+  },
+  {
+    "case_id": "test-000037",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-037-neural_spectral_masking.wav",
+    "file_sha256": "0159f428df0c83fc4500e0eac2c4b06a14c06394a8fd4144bb6e6d9f4c05e45a",
+    "waveform_sha256": "10ae40d7e496ba63d5eb4a40c56d198a9457e87d01d9feaae3c34d443d07dbcf"
+  },
+  {
+    "case_id": "test-000038",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-038-noisy.wav",
+    "file_sha256": "dbb87e414924a1cbb4ba4e8e25b2283e660b3bda7e9937303086ae6f0657581c",
+    "waveform_sha256": "78ac1123f595d30357f851b852fe2d0b0f0cb19a88576432589cde1855c4c9da"
+  },
+  {
+    "case_id": "test-000038",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-038-spectral_subtraction.wav",
+    "file_sha256": "eebe8577b838a142ffbdedd17536240d5e3f24414861267a95d011ed11557287",
+    "waveform_sha256": "49dc3be0f2ebcfec9b4a5c4919a628ad44e08e8ec5d706080d736736a212745f"
+  },
+  {
+    "case_id": "test-000038",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-038-wiener.wav",
+    "file_sha256": "2b6a5a0d297a4f8087be9eebe400549442d0d171c76b3b3f6ac75993f2942a5c",
+    "waveform_sha256": "f9e128baa5678a1e652266111979145aeb9205037ef950cf5aa3e23d8a2b8d04"
+  },
+  {
+    "case_id": "test-000038",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-038-neural_spectral_masking.wav",
+    "file_sha256": "e271f5308f46a4556f157235e9948a724bb684f376d9f6ee4813ef185b47bfdc",
+    "waveform_sha256": "60fff60ef91d938be6db511ddecb82106af0fbb044d8c959836e16f7de085dbd"
+  },
+  {
+    "case_id": "test-000039",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-039-noisy.wav",
+    "file_sha256": "cb875e4052c518ff1176a95fa98d4eb3d4c3ee84eaca09c0b5b25d58c85e23e7",
+    "waveform_sha256": "bc889d5646f431407e08e7bd2761c4acc306e107e1958f7a09534d21c26a5a3c"
+  },
+  {
+    "case_id": "test-000039",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-039-spectral_subtraction.wav",
+    "file_sha256": "d09698efc0cf48aba5e8274d14fac7ec75ed8be0bb69864aeabf358e821a2484",
+    "waveform_sha256": "bd10bb874879cb7da4e4000e690b91f03b6f7a5a5c6abbf945332aa251f429f9"
+  },
+  {
+    "case_id": "test-000039",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-039-wiener.wav",
+    "file_sha256": "4533bff2c3e942c592bca8133db28c549be89249e4a692f05fe1a102ddbaf301",
+    "waveform_sha256": "6ea82c894f6ff823f1f5c31af7b4ffc52036b30887dcefc76e88574d2216b7b3"
+  },
+  {
+    "case_id": "test-000039",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-039-neural_spectral_masking.wav",
+    "file_sha256": "e13941bc40ee59817da75b2b68b81ed4518c4750d05d4757ea79e6c632ac7b8d",
+    "waveform_sha256": "8c4d477cf0b2a162474e49cb81f413c0b9da106f62739f75dc64ce090600752d"
+  },
+  {
+    "case_id": "test-000040",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-040-noisy.wav",
+    "file_sha256": "3db9e762b1daafbd0471e104f1cefba31b80d98002eefae7a9450f743936eff8",
+    "waveform_sha256": "ce374312015cd5cb9e80139162d70427b8a476f1523dde12c7a853b555172d1d"
+  },
+  {
+    "case_id": "test-000040",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-040-spectral_subtraction.wav",
+    "file_sha256": "68b6e6fcbe00dc76778151d8da2a85ceb3a665f830212dbe9739c2acf8291797",
+    "waveform_sha256": "c9e7bb3a185b06cda906a97cbadeab1d425fec428eda9b22b8ef0f8edf96f453"
+  },
+  {
+    "case_id": "test-000040",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-040-wiener.wav",
+    "file_sha256": "2ff8c3f2a1476e6ad883633833ff31ece55b6a25388fb6296a8489d4d65ebacf",
+    "waveform_sha256": "183c735dd4e4db8a7b9c3f2d6595f05a394e9a87b278794d0d8e988ab2d9294e"
+  },
+  {
+    "case_id": "test-000040",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-040-neural_spectral_masking.wav",
+    "file_sha256": "0d08e6f670a6b2943a796678824c70a5665e9c40a0f123e7d3018fcf306631ec",
+    "waveform_sha256": "fcc6b974910695ebc66d1f14b3fe2c2439c024b352d9fe36aad951a7f5f55b64"
+  },
+  {
+    "case_id": "test-000041",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-041-noisy.wav",
+    "file_sha256": "4136a646acd1e9d42df1ee814c7df74fbb2c9cff544411db892276717bf04252",
+    "waveform_sha256": "1cafafedb17a8ad953907d2da33a695f5a1c9125288e56a33176dc6c6e991979"
+  },
+  {
+    "case_id": "test-000041",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-041-spectral_subtraction.wav",
+    "file_sha256": "f8c46b2711e07a900767de96e240de6817bcf217b25a0b922ca7754c1b3ee93e",
+    "waveform_sha256": "6a7724fb2d044f42fdaf2788218ea6d280eeb22f0b9b0115dfde729d1d8b8dd0"
+  },
+  {
+    "case_id": "test-000041",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-041-wiener.wav",
+    "file_sha256": "d973eca169de778f7f086ed886941f464a57897e22794e205dae77c06a8931bb",
+    "waveform_sha256": "3932739f4346ef211e564d7bfad2bd53c79af6f01d1851267bbf2741afac587f"
+  },
+  {
+    "case_id": "test-000041",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-041-neural_spectral_masking.wav",
+    "file_sha256": "8cf4addf52374a305b4e4e98c2ecbb6451d98ff8c7d502be29398bd9467bceef",
+    "waveform_sha256": "319619a869652716f6f3e49855482912c26d365a028a277f624238008b37ad67"
+  },
+  {
+    "case_id": "test-000042",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-042-noisy.wav",
+    "file_sha256": "950aa3a94b0b40963c2265f770cf90f39284d38155f9d3f462d14752f39f5feb",
+    "waveform_sha256": "c2c72325e62cbbce8123835fed7037cb4bc8fa64e8f8ff43a31fc9c7fcb5ac88"
+  },
+  {
+    "case_id": "test-000042",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-042-spectral_subtraction.wav",
+    "file_sha256": "365e6ce1f63e31b44a2a13b49adfb3073978dbcc3c73bddad2923e987dca807b",
+    "waveform_sha256": "e82cd1f228283ce1c15fe60839cfb8495bca2713ffa2d2989e47eba0dcbdc6f7"
+  },
+  {
+    "case_id": "test-000042",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-042-wiener.wav",
+    "file_sha256": "413b56fb91d1a09d8afcd1cc66d66cee351dac6f57bf2414a724a73805e05a61",
+    "waveform_sha256": "fa89e0eeb1bd8180c535d8665401303c1fb70765b5c4e8f98617ce3fd2b16c38"
+  },
+  {
+    "case_id": "test-000042",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-042-neural_spectral_masking.wav",
+    "file_sha256": "930d250c7b72b8fe69f8d39344405581e007aa903447bf402c49fb0a18096797",
+    "waveform_sha256": "595e8ac00b6271d96bdc9b56c5859ce6053bd3f41ac1e295913f9147037f1cb7"
+  },
+  {
+    "case_id": "test-000043",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-043-noisy.wav",
+    "file_sha256": "a5f26b457a6a8b4f39315e4840934eb2306ebd2bec1f0783cabba5b16ebee29f",
+    "waveform_sha256": "32cd86483b339eaea6d5bbf0d63120a7a669ddda062783266cc3a31f93dcdb30"
+  },
+  {
+    "case_id": "test-000043",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-043-spectral_subtraction.wav",
+    "file_sha256": "83206cb788457daa28348d9522e05b40498a02003c0da8d860655110a4d0a493",
+    "waveform_sha256": "8af2ed4d0ea61611dd6bd2a065cfff7320c7ca886e64f4581cb181aed62da79b"
+  },
+  {
+    "case_id": "test-000043",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-043-wiener.wav",
+    "file_sha256": "6abbfb78789b3b6340cb042a87e2063bfbe81b8ac814cf65a3d9b280c00e9ea6",
+    "waveform_sha256": "b9219670cecfbf825793be7d056536ae183ccbd500669415f0d2b8b42db48c0c"
+  },
+  {
+    "case_id": "test-000043",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-043-neural_spectral_masking.wav",
+    "file_sha256": "0c5ef4c109acecbd12e2575261bfadb23c82e4a6c697b6eff8d55edb5c24ae4b",
+    "waveform_sha256": "7996429f921e9a5ac375848dbe3002cedcd06c5bb3589ac7ecec2946fa36b33f"
+  },
+  {
+    "case_id": "test-000044",
+    "method_id": "noisy",
+    "run_index": 0,
+    "path": "waveforms/case-044-noisy.wav",
+    "file_sha256": "3142ff5a3b80978d7227caff7c94cccd923cee587e51608b23d0cc450769596c",
+    "waveform_sha256": "d272ebaff1a3c961f41887fadb7534c27c9fb424bec8f1bc83eb51c7930e73cf"
+  },
+  {
+    "case_id": "test-000044",
+    "method_id": "spectral_subtraction",
+    "run_index": 0,
+    "path": "waveforms/case-044-spectral_subtraction.wav",
+    "file_sha256": "30e6f4e4dbcf19e175ad296c940afbad2817df86536bffa93c0b820aafb3a520",
+    "waveform_sha256": "669dcfea07145a29a08cf8b7712ceabbaa6590a43166cda37c001a3fd372b544"
+  },
+  {
+    "case_id": "test-000044",
+    "method_id": "wiener",
+    "run_index": 0,
+    "path": "waveforms/case-044-wiener.wav",
+    "file_sha256": "ef0009cf20296f2196ed69e649a0bfa8bbe67d7c6ad616abeec312687b75c1fc",
+    "waveform_sha256": "e460443061cdeb84e55df0fba3d1b6bd186fcc0b6beec734200501fb4444e68e"
+  },
+  {
+    "case_id": "test-000044",
+    "method_id": "neural_spectral_masking",
+    "run_index": 0,
+    "path": "waveforms/case-044-neural_spectral_masking.wav",
+    "file_sha256": "6fadd7866796dfce5a34228e590e61f92d37ee3464527a82253809b3359c3a3e",
+    "waveform_sha256": "eee59e6be2ccaaa93abfa717a743ffedf9dc47a85d9f1284aafc15e70654db15"
+  }
+]

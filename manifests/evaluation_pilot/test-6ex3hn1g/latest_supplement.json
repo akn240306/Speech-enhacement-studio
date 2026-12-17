@@ -1,0 +1,29 @@
+{
+  "files_sha256": {
+    "run.json": "6955ded8a350912f03f576763f53079fef108841bc3c7ab3e24c8b1a755d6891",
+    "supplement.json": "ad6528a505bf5901f024e8b6835dd7d0fbb0a57eced7e6a59b4c823861659a2a",
+    "summary.json": "69fb8fc3a6a349bd3968f456fffdedd983b624416a5ee7f84f436021ec407294",
+    "gui_verification.json": "f175bafccce03355f8a0b7387dcc4805f10f1874002d86f6567cff1f619011f2",
+    "bundle.json": "17547aaeab7dc7237e82cf269896e670205a1c9074c8178b367a5cff00f94945",
+    "case_diagnostics.json": "f8d1471ac9cba023a3be733cf5577e0a1fb6c7d906140d1a359daa0f68292248",
+    "implementation_verification.json": "aed0ca2ed67b957b5eebd1097d2f31f9273cb1274508635c503be32e0ca6fc9e",
+    "audit.json": "7d86b383d8a0b2e41422af3ffbe2b729e3c0f6f7b29126d2ab1213b5019118d2",
+    "rows.csv": "952e2c00c7dbf2af88b9913dd5fcf117fa571222ef120d7bd441358e29073e2b",
+    "frozen_config.json": "aa4429b8716cbefb802f5b6522fe53348df070da49df5b2e06499f0dbdda7ffd",
+    "presentation_figures.json": "4c8fe707a61e6fb629bc85a64b5dba86d78abf6850a4be48736aa750e311c4d8",
+    "outputs.json": "3958d29ec1644d8aed06695caa269687c752c755a7abe91bae62232a7977b79c",
+    "facts.json": "0419c7065023dd7052bd99440dfca71dd355e73ab517f099a39975564b2396e5",
+    "latest_supplement.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rows.jsonl": "630b3000c4c2e468356e6f69102a787aa82668e78f558f4da0bbbd5eea0a5a04",
+    "source_snapshot_support/m8_verify_tutorial.py": "eb768bd59107eecf7fafd223bfde36f24b273c603405c96a1a39d3615cbe0cbf"
+  },
+  "figures_sha256": {
+    "output_snr_by_noise.png": "4f3119277d365b5d2cd699e633945090ecae3e33bbe8f42b15bad5cf180f2288",
+    "output_snr_by_input_ordered.png": "6a2919635d63236de5c2201dfcddd75bdcfae9385e4b3a8e85ea8065dbd9484b",
+    "latency_cases.png": "b963b072f54bbb859640851d27a06e36dd5cfc06b1e2ccfdddeef765ef724caf",
+    "gui-validation-neural.png": "3d59e4d942d9c29dc410dbd41f8d106a721236d5f7dd2842db260fb984a830d1",
+    "output_snr_by_input.png": "fb9037ab58fb11e7ec8fffdf98f4805ae41044f0b68edf981ba2cc9c53bd610a",
+    "improvement_cases.png": "703c145ac0fc5af5eb94032fb0786fa47acc0b1d4a0de143edb748e6a8a3fdb4",
+    "neural_worst_posthoc_waveforms.png": "10055dec8e716c73edbe725eecf1461ef38a2891975c4b5f71b993543988afa7"
+  }
+}

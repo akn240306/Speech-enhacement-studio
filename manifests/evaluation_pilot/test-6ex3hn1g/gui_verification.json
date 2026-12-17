@@ -1,0 +1,67 @@
+{
+  "case_id": "validation-000000",
+  "split": "validation",
+  "methods": {
+    "spectral_subtraction": {
+      "elapsed_seconds": 0.023824966003303416,
+      "metrics": {
+        "input_snr_db": {
+          "value": 1.1822955947593528e-08,
+          "status": "finite"
+        },
+        "output_snr_db": {
+          "value": 0.1330392308719297,
+          "status": "finite"
+        },
+        "snr_improvement_db": {
+          "value": 0.13303921904897376,
+          "status": "finite"
+        }
+      },
+      "n_samples": 64000,
+      "screenshot": "spectral_subtraction.png"
+    },
+    "wiener": {
+      "elapsed_seconds": 0.05774924298748374,
+      "metrics": {
+        "input_snr_db": {
+          "value": 1.1822955947593528e-08,
+          "status": "finite"
+        },
+        "output_snr_db": {
+          "value": 0.19836334565765057,
+          "status": "finite"
+        },
+        "snr_improvement_db": {
+          "value": 0.19836333383469462,
+          "status": "finite"
+        }
+      },
+      "n_samples": 64000,
+      "screenshot": "wiener.png"
+    },
+    "neural_spectral_masking": {
+      "elapsed_seconds": 0.014460231002885848,
+      "metrics": {
+        "input_snr_db": {
+          "value": 1.1822955947593528e-08,
+          "status": "finite"
+        },
+        "output_snr_db": {
+          "value": 5.359004491880777,
+          "status": "finite"
+        },
+        "snr_improvement_db": {
+          "value": 5.359004480057821,
+          "status": "finite"
+        }
+      },
+      "n_samples": 64000,
+      "screenshot": "neural_spectral_masking.png"
+    }
+  },
+  "same_shared_metric_functions": true,
+  "no_audio_device_used": true,
+  "subjective_listening_performed": false,
+  "backend": "offscreen"
+}

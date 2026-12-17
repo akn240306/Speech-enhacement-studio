@@ -1,0 +1,45 @@
+# Project dependency manifest; not a lock file.
+# Verified core environment versions: environment.yml and Linux explicit spec.
+# GUI/CPU ML use separate pip overlays; core/DSP imports remain independent.
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech-enhancement-studio"
+version = "0.1.0"
+description = "Offline speech enhancement: classical DSP and lightweight neural masking"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "numpy",
+    "scipy",
+    "soundfile",
+]
+
+[project.scripts]
+speech-enhancement-studio = "speech_enhancement.gui.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "matplotlib",
+]
+gui = [
+    "PySide6-Essentials==6.12.0",
+    "PySide6-Addons==6.12.0",
+    "matplotlib",
+]
+ml = [
+    "torch==2.15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["speech_enhancement*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

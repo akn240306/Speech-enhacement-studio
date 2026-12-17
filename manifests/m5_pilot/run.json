@@ -1,0 +1,118 @@
+{
+  "schema_version": "m5-v1",
+  "status": "verified",
+  "config": {
+    "seed": 0,
+    "sample_rate": 16000,
+    "clip_seconds": 4.0,
+    "clean_seconds": 1800.0,
+    "noise_files_per_split": 2,
+    "mixtures_per_split": [
+      210,
+      45,
+      45
+    ],
+    "split_ratios": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "snr_db": [
+      0.0,
+      5.0,
+      10.0
+    ],
+    "peak_limit": 0.95,
+    "max_source_bytes": 209715200
+  },
+  "archive_sha256": "361c40eba8787b396ad442f9e350b058ae90d47074f3da4242887413d806ddd1",
+  "archive_name": "MS-SNSD-master.zip",
+  "archive_size_bytes": 2445984453,
+  "archive_comment": "fe61c4ba0d9ac8dd7e23d719cc79f8947e1dc742",
+  "revision_status": "ZIP comment; not independently authenticated",
+  "inventory_counts": {
+    "clean_test": 1100,
+    "clean_train": 23075,
+    "noise_test": 51,
+    "noise_train": 128
+  },
+  "selected_source_bytes": 81959314,
+  "selected_clean_seconds": {
+    "train": 1262.2631249999995,
+    "validation": 274.67156249999994,
+    "test": 274.85425000000004
+  },
+  "selection_exclusions": {
+    "clean_shorter_than_clip": 2786
+  },
+  "unique_nonoverlapping_clean_crops": {
+    "train": 258,
+    "validation": 55,
+    "test": 53
+  },
+  "mixture_counts": {
+    "train": 210,
+    "validation": 45,
+    "test": 45
+  },
+  "upstream_test_usage": "excluded; custom pilot train/validation/test from upstream training only",
+  "snr_definition": "whole_clip_mean_square_including_silence_no_VAD_no_demean",
+  "preprocessing": {
+    "mono": "mean",
+    "resampling": "shared resample_audio: polyphase Kaiser 5 / zero boundary",
+    "cropping": "Fixed duration, no waveform tiling/padding; incomplete clean tails dropped; crop reuse logged",
+    "gain": "min(1, peak_limit / max_peak_of_clean_scaled_noise_noisy)",
+    "rng": "PCG64 per case; seed derived by SHA256"
+  },
+  "terms": {
+    "code": "MIT",
+    "data": "source-specific, see copied raw/README.md",
+    "file_level_mapping": "unavailable; no per-file license assignment or redistribution clearance claimed"
+  },
+  "evaluation_framework_status": "pending_member_2",
+  "python": "3.12.16",
+  "versions": {
+    "speech-enhancement-studio": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "implementation_sha256": {
+    "data/archive.py": "a40c4a2cfafdf44b89a7d4e628a32ba65d301cdcb2a5f378b11eb7da5c9a78ce",
+    "data/splits.py": "402895b8fb55f341736dbe6f0b53ff87e7a00e4ce1eec59d0fdadf4561b87ea3",
+    "data/mixing.py": "b35b9aa65cb644a146d3e31dfaf5d40c2fd7cb8e886764e45fd4d1b5e6f30d2d",
+    "data/pipeline.py": "10d92073e96835b3c0fd86a1d73be093ed3786fdf26d37191ecb0e25746cd635",
+    "audio.py": "c0028a638a18eb05c6d7c14f376f5f84f54d5103f564ba5486bf3db8a464287c",
+    "core/contracts.py": "0f899a4218163148df23ceafe2b9b29750bb7067aa51fea61875ffb33c32ad25"
+  },
+  "dataset_id": "680b7c6bd28d94dcce2800d8ea9ae0b41f0c03e757d59cefc44ea4ba3dd39635",
+  "verification": {
+    "passed": true,
+    "cases_checked": 300,
+    "split_audit": {
+      "passed": true,
+      "source_counts": {
+        "test/clean": 51,
+        "test/noise": 2,
+        "train/clean": 238,
+        "train/noise": 2,
+        "validation/clean": 53,
+        "validation/noise": 2
+      },
+      "checks": [
+        "group_disjoint",
+        "member_disjoint",
+        "path_disjoint",
+        "byte_hash_disjoint",
+        "decoded_mono_hash_disjoint"
+      ],
+      "speaker_identity_verified": false,
+      "original_noise_recording_identity_verified": false,
+      "claim": "Custom filename-group/recording-file-disjoint pilot; not an official benchmark split."
+    },
+    "max_component_snr_error_db": 7.599846973960211e-08,
+    "max_residual_snr_error_db": 2.4387523112068266e-08,
+    "source_regeneration": "bitwise equal float32 in this runtime",
+    "speech_quality_evaluated": false
+  }
+}

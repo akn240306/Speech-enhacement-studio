@@ -1,0 +1,93 @@
+{
+  "client_date": "2026-12-13",
+  "scope": "Production Evaluation + GUI metrics/timing + measured pilot + presenter materials",
+  "no_training_or_package_install": true,
+  "packages_unchanged": 40,
+  "baseline_files": 1330,
+  "protected_files_unchanged": 1284,
+  "intended_existing_baseline_changes": [
+    "src/speech_enhancement/processing/service.py",
+    "src/speech_enhancement/gui/window.py",
+    "tests/test_m3_demo.py"
+  ],
+  "production_tests": {
+    "command": "env QT_QPA_PLATFORM=offscreen MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 M8_TUTORIAL_CHECKPOINT=CHECKPOINT python -B -m pytest -q -W error",
+    "passed": 444,
+    "seconds": 98.19,
+    "full_suite_runs": 1
+  },
+  "targeted_tests": [
+    {
+      "passed": 86,
+      "seconds": 18.36
+    },
+    {
+      "passed": 13,
+      "seconds": 4.18
+    }
+  ],
+  "dataset_verify": {
+    "cases": 300,
+    "passed": true
+  },
+  "validation_smoke": {
+    "run_id": "validation-52qkx05q",
+    "rows": 12,
+    "all_ok": true
+  },
+  "gui_smoke": {
+    "path": "artifacts/evaluation_gui/smoke-95pxihnb/verification.json",
+    "methods": 3,
+    "backend": "offscreen",
+    "audio_hardware_used": false,
+    "initial_failed_harness": "smoke-ma1poutm; timeout then unsafe cleanup exit 134; fixed event-loop/deferred cleanup and used CPU thread caps"
+  },
+  "final_benchmark": {
+    "run_id": "test-6ex3hn1g",
+    "rows": 900,
+    "common_cases": 45,
+    "execution_counts": {
+      "ok": 900
+    },
+    "frozen_config_sha256": "aa4429b8716cbefb802f5b6522fe53348df070da49df5b2e06499f0dbdda7ffd"
+  },
+  "independent_audit": {
+    "passed": true,
+    "n_rows": 900,
+    "n_unique_keys": 900,
+    "n_saved_run0_wavs_checked": 180,
+    "n_rows_independently_recomputed": 900,
+    "maximum_metric_difference_db": 3.907985046680551e-14,
+    "cases_with_varying_repeat_output_hashes": [],
+    "method": "WAV readback + decoded hash + independent float64 dot-product SNR",
+    "no_extra_inference": true
+  },
+  "tutorial_snapshot_check": {
+    "passed": 53,
+    "seconds": 4.1,
+    "artifact": "artifacts/m8/tutorial-check-dn8fg5ow/verification.json",
+    "preceding_failure": "52 pass/1 fail: temporary workspace lacked pyproject.toml; reproduced FileNotFoundError and added copy in verifier only"
+  },
+  "post_benchmark_source_change": {
+    "file": "examples/m8_verify_tutorial.py",
+    "purpose": "Document verifier temporary-workspace fixture only; not executed by numerical benchmark",
+    "measured_version_sha256": "eb768bd59107eecf7fafd223bfde36f24b273c603405c96a1a39d3615cbe0cbf",
+    "current_version_sha256": "47d9aecb0caa0122bc429e351b1f8140daf646026013d8cbd7b2d8fbe9ee54bf",
+    "archived_measured_source": "source_snapshot_support/m8_verify_tutorial.py",
+    "all_other_measured_source_files_match_current": true
+  },
+  "documentation": {
+    "markdown_files": 21,
+    "links_checked": 262,
+    "missing_files": [],
+    "anchor_warnings": []
+  },
+  "not_performed": [
+    "subjective listening/MOS",
+    "STOI/PESQ",
+    "new-feature native desktop/audio smoke",
+    "cross-platform reproduction",
+    "streaming real-time verification"
+  ],
+  "evidence_classification": "Production correctness tests / test-set waveform scores / informal diagnostics are distinct evidence."
+}

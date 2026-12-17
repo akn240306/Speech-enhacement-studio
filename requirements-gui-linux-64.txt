@@ -1,0 +1,6 @@
+# M4 GUI overlay: verified Linux x86-64 wheels, CPython 3.12 / glibc >=2.34.
+# Install after creating the core Conda environment; no core packages replaced.
+# Other platforms: use the gui optional dependencies, not these Linux hashes.
+PySide6_Addons==6.12.0 --hash=sha256:4ab38c0017f0453671a9313d3a53ca1c0e378924f54b07e596bcea94a9642391
+PySide6_Essentials==6.12.0 --hash=sha256:16f4b5e41daf49235ae048458243da9efe5f3d8040f9cc5aa454ce69893d3bd9
+shiboken6==6.12.0 --hash=sha256:3bde565bb0890044b5c7f63808adddede5abc241e9395a2bfed61919884d6240

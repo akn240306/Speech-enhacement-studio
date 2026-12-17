@@ -1,0 +1,16 @@
+# Project environment: core DSP/evaluation dependencies only.
+# Direct versions resolved by Conda on Linux x86-64, 2026-11-30.
+# Core versions unchanged at M1; test evidence: docs/m1_audio_pipeline.md.
+# This file is not a full dependency lock; see the Linux explicit spec.
+name: speech-enhancement
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - pip=26.2.2
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - pysoundfile=0.14.0
+  - pytest=9.2.0
+  - matplotlib-base=3.11.2

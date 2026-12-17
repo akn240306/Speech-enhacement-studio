@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source_counts": {
+    "test/clean": 51,
+    "test/noise": 2,
+    "train/clean": 238,
+    "train/noise": 2,
+    "validation/clean": 53,
+    "validation/noise": 2
+  },
+  "checks": [
+    "group_disjoint",
+    "member_disjoint",
+    "path_disjoint",
+    "byte_hash_disjoint",
+    "decoded_mono_hash_disjoint"
+  ],
+  "speaker_identity_verified": false,
+  "original_noise_recording_identity_verified": false,
+  "claim": "Custom filename-group/recording-file-disjoint pilot; not an official benchmark split."
+}

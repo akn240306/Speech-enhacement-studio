@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "sample_rate": 16000,
+  "clip_seconds": 4.0,
+  "clean_seconds": 1800.0,
+  "noise_files_per_split": 2,
+  "mixtures_per_split": [210, 45, 45],
+  "split_ratios": [0.7, 0.15, 0.15],
+  "snr_db": [0.0, 5.0, 10.0],
+  "peak_limit": 0.95,
+  "max_source_bytes": 209715200
+}

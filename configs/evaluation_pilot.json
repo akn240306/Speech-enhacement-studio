@@ -1,0 +1,54 @@
+{
+  "schema": "waveform-evaluation-v1",
+  "prepared_client_date": "2026-12-13",
+  "dataset_root": "data/m5/2026-12-11-pilot",
+  "checkpoint": "artifacts/m6/2026-12-11-pilot/checkpoint-epoch-002",
+  "split": "test",
+  "limit": 0,
+  "warmup_runs": 1,
+  "measured_runs": 5,
+  "method_order": [
+    "noisy",
+    "spectral_subtraction",
+    "wiener",
+    "neural_spectral_masking"
+  ],
+  "device": "cpu",
+  "native_thread_request": 1,
+  "method_parameters": {
+    "stft": {
+      "sample_rate": 16000,
+      "n_fft": 512,
+      "win_length": 512,
+      "hop_length": 128
+    },
+    "noise_estimation": {
+      "low_energy_fraction": 0.2,
+      "min_valid_frames": 5
+    },
+    "spectral_subtraction": {
+      "alpha": 1.0,
+      "beta": 0.02
+    },
+    "wiener": {
+      "gain_floor": 0.1414213562373095
+    }
+  },
+  "expected_manifest_hashes": {
+    "mixtures.jsonl": "0018a1b1b731a0ef8622cc9655b4ed60c15943502cc0a83632dee42bf230fe31",
+    "sources.jsonl": "044d55512ca40324ac4253bbf6e8a61bb82187e6fe6eb960c1a2b5f0e6cd25a3",
+    "run.json": "53450ac5f8f5facb79c1ab4ab9cb12d10c78ff037c39d70baba2b5c8805e89ac",
+    "split_audit.json": "c9532962cbeb17e4d9c839490e32e0cce8979059adc4cb34607976c6ced80f7a"
+  },
+  "expected_checkpoint_hashes": {
+    "weights.pt": "3d218f8b35b1c9a0f04aa20b2de75fa5fb567067e26e46aa2daa086e4beab13b",
+    "metadata.json": "0e932ad021413f9626caa83c780ae00a237742138b24aa8bd845764babca0dbe"
+  },
+  "notes": [
+    "Freeze before test scores; no retuning on test.",
+    "Full-recording waveform SNR; no epsilon, normalization, shift correction or VAD.",
+    "Noisy copy time excluded from denoising-speed comparisons.",
+    "No clean or ground-truth noise enters enhance; noise_reference=None.",
+    "This is a custom small pilot, not the official MS-SNSD test or a speaker-verified split."
+  ]
+}

@@ -1,0 +1,27 @@
+# Isolated Python environments
+/.venv/
+/venv/
+
+# Python/test/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Local data and research artifacts; never store the only copy here.
+# Root anchors preserve a future src/speech_enhancement/data package.
+/data/
+/artifacts/
+/outputs/
+/results/
+# Local user-provided dataset archive; share code/manifests, not the 2.3 GB ZIP.
+/MS-SNSD-master.zip
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
