@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from collections.abc import Sequence
+from typing import Protocol
 
 import numpy as np
 from numpy.typing import NDArray
@@ -58,6 +59,12 @@ class FrameRecord:
         self.targets.setflags(write=False)
 
 
+class _FeatureRecord(Protocol):
+    case_id: str
+    split: str
+    features: NDArray[np.float32]
+
+
 @dataclass(frozen=True, eq=False)
 class FeatureNormalizer:
     mean: NDArray[np.float32]
@@ -80,14 +87,18 @@ class FeatureNormalizer:
 
     @classmethod
     def fit(cls, records: Sequence[FrameRecord], config: FeatureConfig) -> FeatureNormalizer:
+        return cls._fit(records, config.n_bins, config.std_floor)
+
+    @classmethod
+    def _fit(cls, records: Sequence[_FeatureRecord], width: int, std_floor: float) -> FeatureNormalizer:
         if not records or any(record.split != "train" for record in records):
             raise ValueError("Fit normalization using training records only.")
         count = 0
-        mean = np.zeros(config.n_bins, dtype=np.float64)
-        m2 = np.zeros(config.n_bins, dtype=np.float64)
+        mean = np.zeros(width, dtype=np.float64)
+        m2 = np.zeros(width, dtype=np.float64)
         for record in records:
             x = record.features.astype(np.float64)
-            if x.shape[1] != config.n_bins:
+            if x.shape[1] != width:
                 raise ValueError("Normalizer frequency bins mismatch.")
             # Merge Welford: ổn định hơn E[x^2]-E[x]^2 khi variance gần 0.
             block_mean = x.mean(axis=0)
@@ -97,7 +108,7 @@ class FeatureNormalizer:
             m2 += block_m2 + delta**2 * count * x.shape[0] / total
             mean += delta * x.shape[0] / total
             count = total
-        std = np.maximum(np.sqrt(m2 / count), config.std_floor)
+        std = np.maximum(np.sqrt(m2 / count), std_floor)
         return cls(mean.astype(np.float32), std.astype(np.float32), tuple(r.case_id for r in records), count)
 
     def apply(self, features: NDArray[np.float32]) -> NDArray[np.float32]:

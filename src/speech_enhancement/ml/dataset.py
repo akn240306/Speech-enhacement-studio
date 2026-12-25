@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from bisect import bisect_right
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 import json
 from pathlib import Path
 
@@ -12,6 +12,7 @@ import torch
 from torch.utils.data import Dataset
 
 from ..audio import load_wav
+from ..core.contracts import AudioBuffer
 from ..data.archive import file_sha256
 from ..data.pipeline import read_jsonl
 from ..data.splits import audit_sources
@@ -47,14 +48,10 @@ def _case_path(root: Path, value: str) -> Path:
     return path
 
 
-def load_frame_records(
-    root: Path, split: str, config: FeatureConfig, *, log: Callable[[str], None] | None = None
-) -> list[FrameRecord]:
-    """Chỉ mở paired WAV thuộc split được yêu cầu; không extract features test.
-
-    Hash-check cả clean/noise/noisy và xác nhận quan hệ additive trước khi tạo
-    target. Không resample ngầm để che dataset/config mismatch.
-    """
+def iter_paired_waveforms(
+    root: Path, split: str, sample_rate: int, *, log: Callable[[str], None] | None = None
+) -> Iterator[tuple[str, dict[str, AudioBuffer]]]:
+    """Read only development pairs, verifying the M5 manifests and WAVs in both ML pipelines."""
     if split not in {"train", "validation"}:
         raise ValueError("M6 feature loading is restricted to train/validation.")
     dataset_provenance(root)
@@ -62,7 +59,6 @@ def load_frame_records(
     rows = [r for r in read_jsonl(root / "mixtures.jsonl") if r["split"] == split]
     if not rows:
         raise ValueError(f"No {split} cases available.")
-    records = []
     for index, row in enumerate(rows):
         audio = {}
         for role in ("clean", "noise", "noisy"):
@@ -70,7 +66,7 @@ def load_frame_records(
             if file_sha256(path) != row[f"{role}_sha256"]:
                 raise ValueError(f"Paired WAV hash mismatch: {row['case_id']}/{role}")
             audio[role] = load_wav(path, target_sample_rate=None)
-            if (audio[role].sample_rate != config.stft.sample_rate
+            if (audio[role].sample_rate != sample_rate
                     or audio[role].n_samples != row["n_samples"]):
                 raise ValueError("Paired waveform rate/length mismatch.")
         for role in ("clean", "noise"):
@@ -79,13 +75,22 @@ def load_frame_records(
                 raise ValueError("Case references a source from another split/role.")
         if not np.array_equal(audio["noisy"].samples, audio["clean"].samples + audio["noise"].samples):
             raise ValueError("Paired data violates noisy = clean + scaled_noise.")
-        transforms = {role: stft(value, config.stft) for role, value in audio.items()}
-        records.append(FrameRecord(
-            row["case_id"], split, log_magnitude(transforms["noisy"], config),
-            ideal_ratio_mask(transforms["clean"], transforms["noise"]),
-        ))
+        yield row["case_id"], audio
         if log is not None and ((index + 1) % 50 == 0 or index + 1 == len(rows)):
             log(f"Features {split}: {index + 1}/{len(rows)} recordings")
+
+
+def load_frame_records(
+    root: Path, split: str, config: FeatureConfig, *, log: Callable[[str], None] | None = None
+) -> list[FrameRecord]:
+    """Convert verified development pairs to IRM features and targets."""
+    records = []
+    for case_id, audio in iter_paired_waveforms(root, split, config.stft.sample_rate, log=log):
+        transforms = {role: stft(value, config.stft) for role, value in audio.items()}
+        records.append(FrameRecord(
+            case_id, split, log_magnitude(transforms["noisy"], config),
+            ideal_ratio_mask(transforms["clean"], transforms["noise"]),
+        ))
     return records
 
 

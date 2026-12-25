@@ -132,7 +132,7 @@ def _wiener(parameters: Mapping[str, object]) -> Denoiser:
     ))
 
 
-def _neural(parameters: Mapping[str, object]) -> Denoiser:
+def _checkpoint_denoiser(parameters: Mapping[str, object], denoiser_type) -> Denoiser:
     value = str(parameters["checkpoint"]).strip()
     if not value:
         raise ValueError("Hãy chọn thư mục checkpoint chứa weights.pt và metadata.json.")
@@ -142,15 +142,25 @@ def _neural(parameters: Mapping[str, object]) -> Denoiser:
     missing = [name for name in ("weights.pt", "metadata.json") if not (checkpoint / name).is_file()]
     if missing:
         raise ValueError(f"Thư mục checkpoint thiếu: {', '.join(missing)}.")
-    # Import/model construction ở composition factory, không ở GUI/catalog import.
-    from .methods.neural import NeuralSpectralMaskDenoiser
     try:
-        denoiser = NeuralSpectralMaskDenoiser(checkpoint, frame_batch_size=512)
+        denoiser = denoiser_type(checkpoint, frame_batch_size=512)
     except (OSError, ValueError, KeyError, RuntimeError, ImportError) as error:
         raise ValueError(f"Không thể tải checkpoint: {error}") from error
     if denoiser.features.stft.sample_rate != 16000:
         raise ValueError("Checkpoint phải dùng 16 kHz để khớp audio preprocessing của Studio.")
     return denoiser
+
+
+def _neural(parameters: Mapping[str, object]) -> Denoiser:
+    from .methods.neural import NeuralSpectralMaskDenoiser
+
+    return _checkpoint_denoiser(parameters, NeuralSpectralMaskDenoiser)
+
+
+def _neural_complex(parameters: Mapping[str, object]) -> Denoiser:
+    from .methods.neural_complex import ComplexNeuralSpectralMaskDenoiser
+
+    return _checkpoint_denoiser(parameters, ComplexNeuralSpectralMaskDenoiser)
 
 
 def builtin_methods() -> dict[str, MethodSpec]:
@@ -180,5 +190,12 @@ def builtin_methods() -> dict[str, MethodSpec]:
         ), supports_noise_reference=False,
             description="Dùng mô hình đã huấn luyện. Chọn thư mục checkpoint trước khi chạy; cấu hình model được đọc từ đó.",
             optional_import="torch", dependency_help="Xem hướng dẫn cài ML CPU tại docs/m6_neural_masking.md."),
+        MethodSpec("neural_complex_masking", "Complex Neural Spectral Masking", _neural_complex, (
+            ParameterSpec("checkpoint", "Thư mục checkpoint", "path", "",
+                          help="Chọn thư mục checkpoint của Complex Neural Spectral Masking.",
+                          path_kind="directory"),
+        ), supports_noise_reference=False,
+            description="Dùng checkpoint mặt nạ phức đã huấn luyện để điều chỉnh biên độ và pha.",
+            optional_import="torch", dependency_help="Xem hướng dẫn cài ML CPU tại docs/complex_neural_masking.md."),
     )
     return {method.id: method for method in methods}
