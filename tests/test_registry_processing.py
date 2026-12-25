@@ -17,10 +17,12 @@ from speech_enhancement.transforms.stft import stft
 def test_catalog_import_is_lazy_and_independent_in_fresh_process():
     code = (
         "import sys; from speech_enhancement.registry import builtin_methods; "
-        "assert len(builtin_methods())==3; "
+        "assert len(builtin_methods())==4; "
         "builtin_methods()['neural_spectral_masking'].unavailable_reason(); "
+        "builtin_methods()['neural_complex_masking'].unavailable_reason(); "
         "assert not {'scipy','matplotlib','PySide6','torch',"
-        "'speech_enhancement.methods.wiener'} & sys.modules.keys()"
+        "'speech_enhancement.methods.wiener',"
+        "'speech_enhancement.methods.neural_complex'} & sys.modules.keys()"
     )
     run = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True)
     assert run.returncode == 0, run.stderr

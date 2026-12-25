@@ -1,6 +1,6 @@
 # Speech Enhancement Studio
 
-Ứng dụng Python desktop xử lý speech enhancement offline, so sánh classical DSP với một neural spectral masking model nhỏ tự huấn luyện.
+Ứng dụng Python desktop xử lý speech enhancement offline, so sánh hai phương pháp DSP cổ điển và hai mô hình neural spectral masking nhỏ.
 
 ## Trạng thái
 
@@ -70,7 +70,7 @@ AudioBuffer → Denoiser.enhance(...) → EnhancementResult
 
 Interface chung ở mức waveform. STFT-based methods dùng chung STFT utility bên trong; một Wavelet method tương lai có thể dùng representation riêng. GUI, benchmark runner và metrics không phụ thuộc representation nội bộ của denoiser.
 
-Registry cung cấp ba lazy factories; GUI dựng controls từ int/float/bool/enum/path và file/folder metadata. Processing service bảo vệ input và validate output. GUI không import PyTorch để khởi động; chỉ tạo neural model trong worker khi chạy method đó. Thiếu optional ML không chặn DSP. Registry/GUI không có xử lý riêng theo representation nội bộ của denoiser.
+Registry cung cấp bốn lazy factories; GUI dựng controls từ int/float/bool/enum/path và file/folder metadata. Processing service bảo vệ input và validate output. GUI không import PyTorch để khởi động; chỉ tạo neural model trong worker khi chạy method đó. Thiếu optional ML không chặn DSP. Registry/GUI không có xử lý riêng theo representation nội bộ của denoiser.
 
 ## Phân công
 
@@ -284,6 +284,10 @@ python -B examples/m7_gui_smoke.py --checkpoint artifacts/m6/2026-12-11-pilot/ch
 ```
 
 Native run thật đã tạo artifacts ở `artifacts/m7/2026-12-11-native/`, gồm waveform/spectrogram screenshots, ba WAV và metadata. Playback backend pass không thay subjective listening hoặc speech-quality comparison.
+
+### Complex Neural Spectral Masking
+
+Phương pháp tùy chọn `neural_complex_masking` dùng MLP dự đoán mặt nạ phức để điều chỉnh biên độ và pha, với loss Complex Signal Approximation. Trong GUI, chọn **Complex Neural Spectral Masking** và thư mục checkpoint riêng của phương pháp. Xem [công thức, quy trình train/inference và lệnh benchmark](docs/complex_neural_masking.md).
 
 ## Scientific protocol
 

@@ -99,7 +99,7 @@ class NoisyBaseline:
         return EnhancementResult(AudioBuffer(audio.samples.copy(), audio.sample_rate), "noisy")
 
 
-def build_methods(checkpoint, options=None):
+def build_methods(checkpoint, options=None, *, complex_checkpoint=None):
     options = options or {}
     if set(options) - {"stft", "noise_estimation", "spectral_subtraction", "wiener"}:
         raise ValueError("Unknown method configuration keys.")
@@ -113,21 +113,33 @@ def build_methods(checkpoint, options=None):
                "wiener": WienerDenoiser(wiener)}
     configs = {"noisy": {"is_passthrough_baseline": True, "timing_kind": "copy_only"},
                "spectral_subtraction": subtraction.to_dict(), "wiener": wiener.to_dict()}
-    if checkpoint is not None:
+    def add_neural(checkpoint_path, denoiser_type):
         import torch
-        from speech_enhancement.methods.neural import NeuralSpectralMaskDenoiser
+
         torch.set_num_threads(1)
-        method = NeuralSpectralMaskDenoiser(checkpoint, frame_batch_size=512)
+        metadata_path = checkpoint_path / "metadata.json"
+        metadata_hash = file_hash(metadata_path)
+        method = denoiser_type(checkpoint_path, frame_batch_size=512)
         if method.features.stft.sample_rate != 16000 or method.features.stft != stft:
             raise ValueError("Benchmark requires the same 16 kHz STFT configuration.")
-        metadata_path = checkpoint / "metadata.json"
-        configs["neural_spectral_masking"] = {
-            "checkpoint_metadata": json.loads(metadata_path.read_text(encoding="utf-8")),
-            "metadata_sha256": file_hash(metadata_path),
-            "weights_sha256": file_hash(checkpoint / "weights.pt"),
+        if file_hash(metadata_path) != metadata_hash:
+            raise RuntimeError("Checkpoint metadata changed while loading.")
+        configs[method.method_id] = {
+            "checkpoint_metadata": method.metadata,
+            "metadata_sha256": metadata_hash,
+            "weights_sha256": method.metadata["weights_sha256"],
             "frame_batch_size": 512, "device": "cpu", "torch_num_threads": torch.get_num_threads(),
         }
-        methods["neural_spectral_masking"] = method
+        methods[method.method_id] = method
+
+    if checkpoint is not None:
+        from speech_enhancement.methods.neural import NeuralSpectralMaskDenoiser
+
+        add_neural(checkpoint, NeuralSpectralMaskDenoiser)
+    if complex_checkpoint is not None:
+        from speech_enhancement.methods.neural_complex import ComplexNeuralSpectralMaskDenoiser
+
+        add_neural(complex_checkpoint, ComplexNeuralSpectralMaskDenoiser)
     return methods, configs
 
 
@@ -144,6 +156,7 @@ def main():
     parser.add_argument("--config", type=Path)
     parser.add_argument("--dataset-root", type=Path)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--complex-checkpoint", type=Path)
     parser.add_argument("--split", choices=("validation", "test"))
     parser.add_argument("--limit", type=int, help="0 means all selected split")
     parser.add_argument("--warmup-runs", type=int)
@@ -158,7 +171,7 @@ def main():
     for key, default in (("split", "validation"), ("limit", 3), ("warmup_runs", 0), ("measured_runs", 1)):
         if getattr(args, key) is None:
             setattr(args, key, config.get(key, default))
-    for key in ("dataset_root", "checkpoint"):
+    for key in ("dataset_root", "checkpoint", "complex_checkpoint"):
         if getattr(args, key) is None and config.get(key):
             setattr(args, key, Path(config[key]))
     if args.dataset_root is None:
@@ -176,6 +189,16 @@ def main():
                                    "method_parameters", "method_order")):
         parser.error("Final test config must freeze manifests/checkpoint/methods")
 
+    expected_complex = config.get("expected_complex_checkpoint_hashes")
+    if args.final_test and args.complex_checkpoint is not None and not expected_complex:
+        parser.error("Final test with complex masking must freeze the complex checkpoint hashes.")
+    if expected_complex is not None:
+        if (args.complex_checkpoint is None or not isinstance(expected_complex, dict)
+                or set(expected_complex) != {"weights.pt", "metadata.json"}):
+            parser.error("Expected a complex checkpoint and frozen hashes for weights.pt and metadata.json.")
+        if expected_complex != {name: file_hash(args.complex_checkpoint / name) for name in expected_complex}:
+            raise ValueError("Complex checkpoint differs from frozen config.")
+
     root = args.dataset_root.resolve()
     manifest_hashes = {name: file_hash(root / name) for name in
                        ("mixtures.jsonl", "sources.jsonl", "run.json", "split_audit.json")}
@@ -188,7 +211,13 @@ def main():
     ) != {0.: 15, 5.: 15, 10.: 15}):
         raise ValueError("Final pilot must contain all 45 cases with 15 per SNR.")
     setup_start = perf_counter()
-    methods, configs = build_methods(args.checkpoint, config.get("method_parameters"))
+    methods, configs = build_methods(args.checkpoint, config.get("method_parameters"),
+                                     complex_checkpoint=args.complex_checkpoint)
+    if expected_complex is not None:
+        complex_config = configs["neural_complex_masking"]
+        if expected_complex != {"weights.pt": complex_config["weights_sha256"],
+                                "metadata.json": complex_config["metadata_sha256"]}:
+            raise ValueError("Loaded complex checkpoint differs from frozen config.")
     setup_seconds = perf_counter() - setup_start
     expected_checkpoint = config.get("expected_checkpoint_hashes")
     if expected_checkpoint:
@@ -278,11 +307,13 @@ def main():
         raise RuntimeError("Source code changed during benchmark.")
     if any(file_hash(root / name) != digest for name, digest in manifest_hashes.items()):
         raise RuntimeError("Manifest changed during benchmark.")
-    if args.checkpoint is not None:
-        neural_config = configs["neural_spectral_masking"]
-        if (file_hash(args.checkpoint / "weights.pt") != neural_config["weights_sha256"]
-                or file_hash(args.checkpoint / "metadata.json") != neural_config["metadata_sha256"]):
-            raise RuntimeError("Checkpoint changed during benchmark.")
+    for method_id, checkpoint in (("neural_spectral_masking", args.checkpoint),
+                                  ("neural_complex_masking", args.complex_checkpoint)):
+        if checkpoint is not None:
+            neural_config = configs[method_id]
+            if (file_hash(checkpoint / "weights.pt") != neural_config["weights_sha256"]
+                    or file_hash(checkpoint / "metadata.json") != neural_config["metadata_sha256"]):
+                raise RuntimeError("Checkpoint changed during benchmark.")
     run_metadata["status"] = "completed_with_failures" if any(r.status != "ok" for r in rows) else "completed"
     run_metadata["execution_counts"] = dict(Counter(r.status for r in rows))
     run_metadata["n_common_complete_cases"] = len(summary["common_complete_case_ids"])

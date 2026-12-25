@@ -283,3 +283,41 @@ def test_m7_smoke_cli_all_methods_without_audio_hardware(tmp_path, checkpoint, w
         assert (output / f"{method}_waveform.png").stat().st_size > 0
         assert (output / f"{method}_spectrogram.png").stat().st_size > 0
     assert before == {p.name: p.read_bytes() for p in checkpoint.iterdir()}
+
+
+def test_complex_gui_opt_in_checkpoint_isolation_and_processing(window, wav, checkpoint, tmp_path):
+    torch = pytest.importorskip("torch")
+    from speech_enhancement.methods.neural_complex import ComplexNeuralSpectralMaskDenoiser
+    from speech_enhancement.ml.features import FeatureNormalizer
+    from speech_enhancement.ml_complex.checkpoint import save_checkpoint
+    from speech_enhancement.ml_complex.config import FEATURE_WIDTH, METHOD_ID
+    from speech_enhancement.ml_complex.model import ComplexMaskMLP
+
+    assert window.method_combo.currentData() == "spectral_subtraction"
+    window.load_input(wav)
+    wait_until(lambda: not window.is_busy)
+    window.method_combo.setCurrentIndex(window.method_combo.findData(METHOD_ID))
+    assert window.method_combo.currentData() == METHOD_ID
+    assert not window.noise_mode.isEnabled()
+    window.parameters.editors["checkpoint"].setText(str(checkpoint))
+    window.start_enhancement()
+    wait_until(lambda: not window.is_busy)
+    assert window.result is None and "separate schema" in window.status_label.text()
+    stats = FeatureNormalizer(np.zeros(FEATURE_WIDTH), np.ones(FEATURE_WIDTH), ("fixture",), 1)
+    complex_path = tmp_path / "complex"
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(0)
+        save_checkpoint(complex_path, ComplexMaskMLP(), stats, provenance={"fixture": True})
+    window.parameters.editors["checkpoint"].setText(str(complex_path))
+    window.start_enhancement()
+    wait_until(lambda: not window.is_busy)
+    assert window.result is not None, window.status_label.text()
+    assert window.result.method_id == METHOD_ID
+    expected = ComplexNeuralSpectralMaskDenoiser(complex_path).enhance(window.loaded.audio)
+    np.testing.assert_allclose(window.result.audio.samples, expected.audio.samples, atol=1e-7, rtol=0)
+    output = tmp_path / "complex-output.wav"
+    window.export_output(output)
+    wait_until(lambda: not window.is_busy)
+    exported, rate = sf.read(output, dtype="float32")
+    assert rate == 16000
+    np.testing.assert_array_equal(exported, window.result.audio.samples)

@@ -138,7 +138,11 @@ import speech_enhancement
 import speech_enhancement.ml
 from speech_enhancement.registry import builtin_methods
 from speech_enhancement.methods.neural import NeuralSpectralMaskDenoiser
-assert set(builtin_methods()) == {"spectral_subtraction", "wiener", "neural_spectral_masking"}
+assert list(builtin_methods()) == [
+    "spectral_subtraction", "wiener", "neural_spectral_masking", "neural_complex_masking"
+]
+assert "torch" in builtin_methods()["neural_complex_masking"].unavailable_reason()
+from speech_enhancement.methods.neural_complex import ComplexNeuralSpectralMaskDenoiser
 assert "torch" in builtin_methods()["neural_spectral_masking"].unavailable_reason()
 assert "torch" not in sys.modules and "PySide6" not in sys.modules
 try:
