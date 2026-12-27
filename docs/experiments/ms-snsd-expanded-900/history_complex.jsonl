@@ -1,0 +1,4 @@
+{"epoch": 0, "online_train_complex_spectrum_mse": null, "train_complex_spectrum_mse": 1.2945116719504344e-05, "validation_complex_spectrum_mse": 1.2605004438729151e-05}
+{"epoch": 1, "online_train_complex_spectrum_mse": 1.7977837201844988e-06, "train_complex_spectrum_mse": 1.2790643020207958e-06, "validation_complex_spectrum_mse": 1.6064593923913187e-06}
+{"epoch": 2, "online_train_complex_spectrum_mse": 1.207687262735603e-06, "train_complex_spectrum_mse": 1.1049311715266649e-06, "validation_complex_spectrum_mse": 1.5500931749568603e-06}
+{"epoch": 3, "online_train_complex_spectrum_mse": 1.0930202421750473e-06, "train_complex_spectrum_mse": 1.0407067934193813e-06, "validation_complex_spectrum_mse": 1.7630882508943531e-06}

@@ -289,6 +289,8 @@ Native run thật đã tạo artifacts ở `artifacts/m7/2026-12-11-native/`, g�
 
 Phương pháp tùy chọn `neural_complex_masking` dùng MLP dự đoán mặt nạ phức để điều chỉnh biên độ và pha, với loss Complex Signal Approximation. Trong GUI, chọn **Complex Neural Spectral Masking** và thư mục checkpoint riêng của phương pháp. Xem [công thức, quy trình train/inference và lệnh benchmark](docs/complex_neural_masking.md).
 
+Xem [benchmark bốn phương pháp trên bộ MS-SNSD mở rộng](docs/experiments/ms-snsd-expanded-900/README.md) để lấy bảng SNR, thời gian xử lý và biểu đồ từ 150 ca test.
+
 ## Scientific protocol
 
 - Clean reference và ground-truth noise không được truyền vào inference thông thường.

@@ -1,0 +1,64 @@
+{
+  "schema": "waveform-evaluation-v1",
+  "dataset_root": "data/m5/expanded-900",
+  "checkpoint": "artifacts/m6/expanded-900/checkpoint-epoch-002",
+  "split": "test",
+  "limit": 0,
+  "warmup_runs": 1,
+  "measured_runs": 5,
+  "method_order": [
+    "noisy",
+    "spectral_subtraction",
+    "wiener",
+    "neural_spectral_masking",
+    "neural_complex_masking"
+  ],
+  "device": "cpu",
+  "native_thread_request": 1,
+  "method_parameters": {
+    "stft": {
+      "sample_rate": 16000,
+      "n_fft": 512,
+      "win_length": 512,
+      "hop_length": 128
+    },
+    "noise_estimation": {
+      "low_energy_fraction": 0.2,
+      "min_valid_frames": 5
+    },
+    "spectral_subtraction": {
+      "alpha": 1.0,
+      "beta": 0.02
+    },
+    "wiener": {
+      "gain_floor": 0.1414213562373095
+    }
+  },
+  "expected_manifest_hashes": {
+    "mixtures.jsonl": "4e51fed1bec7f3ab347bb14cd7c5c70dbe6e4829286ba8872ad74204a7523ae9",
+    "sources.jsonl": "92fb97e6e1644fbe4780103eee9c545b53b97ae5eb7ec031843ee3e5a91e9b56",
+    "run.json": "f27ad0ae4f778ae031228095aebaa4cff9f9231a653bada2ff3e4e3e08f5f181",
+    "split_audit.json": "4a75013e250a96e21f275660822ccd21600c1c61f9cd4deade86c0b4b886d26e"
+  },
+  "expected_checkpoint_hashes": {
+    "metadata.json": "efbfb84c2a2b8df92bebd879785e7e5fae10184f4b7b24637d27cc6952658616",
+    "weights.pt": "3edf7ceae2e2c97a6224f47f75c6f8e04202942b04395761f1b5a42a8a28af96"
+  },
+  "notes": [
+    "900 paired clips from Microsoft MS-SNSD training folders; 600 train, 150 validation, 150 test.",
+    "Freeze both selected checkpoints and the dataset manifests before scoring test.",
+    "Full-recording waveform SNR; no epsilon, normalization, shift correction or VAD.",
+    "Noisy copy time excluded from denoising-speed comparisons.",
+    "Noise reference is None for all methods. Official upstream test folders are excluded."
+  ],
+  "complex_checkpoint": "artifacts/complex-masking/expanded-900/checkpoint-epoch-002",
+  "expected_complex_checkpoint_hashes": {
+    "metadata.json": "275680fc44c4479f7b2349e31ea35e711ef80c420714af469191b4e7a4700c3b",
+    "weights.pt": "f4abc94988c0f51543c2be09e01759ce4d551ca6c035b22b4d255cba73c51acb"
+  },
+  "expected_test_snr_counts": {
+    "0": 50,
+    "5": 50,
+    "10": 50
+  }
+}
