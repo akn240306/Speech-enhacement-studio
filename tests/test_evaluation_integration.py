@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -17,6 +18,18 @@ SCRIPT = Path(__file__).resolve().parents[1] / "examples/evaluate_m5.py"
 spec = importlib.util.spec_from_file_location("tutorial_composition", SCRIPT)
 composition = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(composition)
+
+
+def test_final_distribution_requires_frozen_counts_for_expanded_dataset():
+    cases = [SimpleNamespace(metadata={"requested_snr_db": level})
+             for level in (0., 5., 10.) for _ in range(50)]
+    with pytest.raises(ValueError, match="45 cases"):
+        composition.verify_test_distribution(cases, None)
+    composition.verify_test_distribution(cases, {"0": 50, "5": 50, "10": 50})
+    with pytest.raises(ValueError, match="differs"):
+        composition.verify_test_distribution(cases, {"0": 51, "5": 50, "10": 49})
+    with pytest.raises(ValueError, match="positive integers"):
+        composition.verify_test_distribution(cases, {"0": True})
 
 
 def fake_dataset(root):

@@ -151,6 +151,20 @@ def cpu_description():
     return platform.processor()
 
 
+def verify_test_distribution(cases, expected_counts):
+    actual = Counter(case.metadata["requested_snr_db"] for case in cases)
+    if expected_counts is None:
+        if actual != {0.: 15, 5.: 15, 10.: 15}:
+            raise ValueError("Final pilot must contain all 45 cases with 15 per SNR.")
+        return
+    if (not isinstance(expected_counts, dict) or not expected_counts
+            or any(type(count) is not int or count <= 0 for count in expected_counts.values())):
+        raise ValueError("Expected test SNR counts must be a nonempty object of positive integers.")
+    expected = {float(level): count for level, count in expected_counts.items()}
+    if len(expected) != len(expected_counts) or actual != expected:
+        raise ValueError("Test case distribution differs from frozen config.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path)
@@ -206,10 +220,8 @@ def main():
     if expected and expected != manifest_hashes:
         raise ValueError("Dataset manifests differ from frozen config.")
     cases = load_cases(root, args.split, args.limit)
-    if args.split == "test" and (len(cases) != 45 or Counter(
-        case.metadata["requested_snr_db"] for case in cases
-    ) != {0.: 15, 5.: 15, 10.: 15}):
-        raise ValueError("Final pilot must contain all 45 cases with 15 per SNR.")
+    if args.split == "test":
+        verify_test_distribution(cases, config.get("expected_test_snr_counts"))
     setup_start = perf_counter()
     methods, configs = build_methods(args.checkpoint, config.get("method_parameters"),
                                      complex_checkpoint=args.complex_checkpoint)

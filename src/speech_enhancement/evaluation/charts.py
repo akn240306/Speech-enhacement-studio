@@ -23,7 +23,8 @@ def export_charts(output_dir, rows, method_ids, summary):
     # Tách baseline bằng config capability, không gắn logic đánh giá vào tên method.
     timed_methods = [method for method in method_ids
                      if summary["all_cases"][method]["timing_kind"] != "copy_only"]
-    labels = {method: method.replace("_", " ").title() for method in method_ids}
+    neural_labels = {"neural_spectral_masking": "Neural (IRM)", "neural_complex_masking": "Neural (Complex)"}
+    labels = {method: neural_labels.get(method, method.replace("_", " ").title()) for method in method_ids}
     data = {"case_unit": "mean metrics / median elapsed across repeats within a case",
             "common_complete_case_ids": sorted(complete), "improvement": {}, "elapsed_seconds": {}}
     figure, axis = plt.subplots(figsize=(10, 5), constrained_layout=True)
@@ -65,7 +66,7 @@ def export_charts(output_dir, rows, method_ids, summary):
         ("by_noise_type", "output_snr_by_noise.png", "Output SNR by noise label"),
     ):
         buckets = summary[key]
-        items = sorted(buckets.items())
+        items = sorted(buckets.items(), key=lambda item: next(iter(json.loads(item[0]).values())))
         figure, axis = plt.subplots(figsize=(11, 5), constrained_layout=True)
         width = .8 / max(len(method_ids), 1)
         x = np.arange(len(items))

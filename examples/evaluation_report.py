@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from shlex import join as shell_join
 import shutil
 from statistics import mean
 
@@ -132,12 +133,13 @@ def f(value, digits=3):
 
 def report_markdown(run, summary, facts, audit, figure_prefix):
     methods = run["method_order"]
-    lines = ["# Evaluation — kết quả đo thực tế", "", "Ngày trình bày dữ liệu: 2026-12-13.", "",
+    reproduce = shell_join(["python", "-B", "examples/evaluate_m5.py", *run.get("argv", [])])
+    lines = ["# Evaluation — kết quả đo thực tế", "",
+             f"Ngày chạy (UTC) ghi trong run metadata: {run.get('system_utc_started', 'N/A')}.", "",
              f"Run: `{facts['run_id']}`; split **{run['split']}**; **{facts['n_cases']} cases / {facts['n_rows']} measured rows**.", "",
              "## 1. Protocol và phạm vi", "",
-             "Cùng noisy WAV cho Noisy baseline, Spectral Subtraction, Wiener và Neural; noise_reference=None. "
-             f"CPU, native thread request 1/Torch threads 1, {run['warmup_runs']} warm-up và {run['measured_runs']} measured calls/case/method. "
-             "Defaults DSP và checkpoint epoch 2 được freeze trước khi đo test, không retune theo kết quả.", "",
+             f"Cùng noisy WAV cho {', '.join(methods)}. noise_reference=None. "
+             f"CPU, {run['warmup_runs']} warm-up và {run['measured_runs']} measured calls/case/method.", "",
              f"Máy đo: **{run['processor']}**, {run['platform']}; Python {run['python'].split()[0]}.", "",
              "SNR là full-recording waveform fidelity: 10 log10(sum(clean²)/sum((clean-output)²)). "
              "Không normalize/gain-match/crop/shift/VAD. Trung bình metrics trong case trước, sau đó macro-average cases. "
@@ -211,10 +213,10 @@ def report_markdown(run, summary, facts, audit, figure_prefix):
               "Timing đo trên một máy, một fixed method order; còn ảnh hưởng cache/scheduling/power/background load. "
               "Native thread env variables là requests; Torch thread count được đọc lại. "
               "RTF thấp là bằng chứng chi phí offline ở đây, chưa chứng minh streaming real-time.", "",
-              "Training mask MSE khác waveform SNR. Đây là ba baselines cụ thể, không đại diện cho toàn bộ DSP hoặc deep learning. "
+              "Training objective khác waveform SNR. Phép đo áp dụng cho các cấu hình đã chạy. "
               "Giữ cả negative Improvements và không retrain/retune để làm bảng test đẹp hơn.", "",
               "## 8. Tái lập", "", "```bash",
-              "python -B examples/evaluate_m5.py --config configs/evaluation_pilot.json --final-test",
+              reproduce,
               "python -B examples/evaluation_report.py --run-dir RESULTS_DIRECTORY",
               "```", "", "Thay RESULTS_DIRECTORY bằng folder mới thực tế được CLI in ra. "
               "Run mới có thể khác timing; chỉ kỳ vọng tái lập numerical outputs trong runtime tương thích. "
