@@ -16,6 +16,7 @@ from numpy.typing import NDArray
 from ..core.contracts import AudioBuffer, EnhancementResult, validate_audio_buffer
 from ..noise.estimation import NoiseEstimationConfig, estimate_noise_power
 from ..transforms.stft import STFTConfig, istft, stft
+from .gain_smoothing import temporal_gain_smoothing, validate_temporal_smoothing
 
 
 DEFAULT_GAIN_FLOOR = math.sqrt(0.02)
@@ -35,11 +36,12 @@ def _validate_gain_floor(value: float) -> float:
 
 @dataclass(frozen=True)
 class WienerConfig:
-    """Instantaneous power estimate, no temporal smoothing, amplitude floor."""
+    """Instantaneous power estimate, amplitude floor and optional gain EMA."""
 
     stft: STFTConfig = field(default_factory=STFTConfig)
     noise: NoiseEstimationConfig = field(default_factory=NoiseEstimationConfig)
     gain_floor: float = DEFAULT_GAIN_FLOOR
+    temporal_smoothing: float = 0.0
 
     def __post_init__(self) -> None:
         if not isinstance(self.stft, STFTConfig):
@@ -47,12 +49,13 @@ class WienerConfig:
         if not isinstance(self.noise, NoiseEstimationConfig):
             raise TypeError("noise must be a NoiseEstimationConfig.")
         object.__setattr__(self, "gain_floor", _validate_gain_floor(self.gain_floor))
+        object.__setattr__(self, "temporal_smoothing", validate_temporal_smoothing(self.temporal_smoothing))
 
     def to_dict(self) -> dict[str, object]:
         return {
             "gain_floor": self.gain_floor, "gain_floor_domain": "amplitude",
             "speech_power_estimator": "nonnegative_noisy_minus_noise",
-            "temporal_smoothing": "none",
+            "temporal_smoothing": self.temporal_smoothing,
             "power_convention": "magnitude_scaled_stft_squared_not_psd_per_hz",
             "stft": self.stft.to_dict(), "noise_estimation": self.noise.to_dict(),
         }
@@ -153,6 +156,8 @@ class WienerDenoiser:
             np.abs(transformed.spectrum) ** 2, estimate.power,
             gain_floor=config.gain_floor,
         )
+        if config.temporal_smoothing:
+            gain = temporal_gain_smoothing(gain, config.temporal_smoothing)
         # Nhân gain vào complex spectrum giữ noisy phase ở các ô output khác 0.
         output = istft(transformed, spectrum=gain * transformed.spectrum)
         diagnostics["noise_estimation"] = estimate.to_diagnostics()

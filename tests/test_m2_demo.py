@@ -11,10 +11,12 @@ import soundfile as sf
 SCRIPT = Path(__file__).resolve().parents[1] / "examples/m2_spectral_subtraction.py"
 
 
-@pytest.mark.parametrize("mode", ["automatic", "manual"])
-def test_m2_synthetic_demo_outputs_and_no_overwrite(tmp_path, mode):
+@pytest.mark.parametrize("mode, smoothing", [("automatic", 0.0), ("manual", 0.0), ("automatic", .7)])
+def test_m2_synthetic_demo_outputs_and_no_overwrite(tmp_path, mode, smoothing):
     output = tmp_path / "new output"
     command = [sys.executable, str(SCRIPT), "--noise-mode", mode, "--output-dir", str(output)]
+    if smoothing:
+        command += ["--temporal-smoothing", str(smoothing)]
     run = subprocess.run(command, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
     report = json.loads((output / "metadata.json").read_text())
@@ -22,6 +24,7 @@ def test_m2_synthetic_demo_outputs_and_no_overwrite(tmp_path, mode):
     assert report["source"]["kind"] == "synthetic_tone_bursts_plus_noise_not_speech"
     assert report["diagnostics"]["noise_estimation"]["mode"] == mode
     assert report["diagnostics"]["configuration"]["beta"] == 0.02
+    assert report["diagnostics"]["configuration"]["temporal_smoothing"] == smoothing
     for name in ["noisy.wav", "enhanced.wav", "waveform.png",
                  "spectrogram_noisy.png", "spectrogram_enhanced.png"]:
         assert (output / name).stat().st_size > 0

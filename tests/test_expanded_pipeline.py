@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+import csv
+import json
 import numpy as np
 import pytest
 
@@ -10,7 +12,7 @@ from speech_enhancement.audio import save_wav
 from speech_enhancement.core.contracts import AudioBuffer
 from speech_enhancement.data.archive import file_sha256
 from speech_enhancement.data.mixing import mix_at_snr
-from speech_enhancement.data.pipeline import write_jsonl
+from speech_enhancement.data.pipeline import read_jsonl, write_json, write_jsonl
 from speech_enhancement.expanded.dataset import (
     ExpandedDatasetConfig,
     _build_speaker_clips,
@@ -19,6 +21,7 @@ from speech_enhancement.expanded.dataset import (
 )
 from speech_enhancement.expanded.dsp_tuning import run_dsp_grid_search, verify_dsp_tuning_equivalence
 from speech_enhancement.expanded.mixing import BoundedAudioCache, reconstruct_mixture
+from speech_enhancement.expanded.reporting import generate_dsp_tuning_plots, write_frozen_benchmark_config
 from speech_enhancement.expanded.training import ExpandedTrainConfig, train_expanded_model
 from speech_enhancement.methods.neural import NeuralSpectralMaskDenoiser
 from speech_enhancement.methods.neural_complex import ComplexNeuralSpectralMaskDenoiser
@@ -213,3 +216,49 @@ def test_dsp_grid_search_equivalence_and_outputs(tmp_path: Path) -> None:
     assert (out_dir / "best_spectral_subtraction.json").is_file()
     assert (out_dir / "best_wiener.json").is_file()
     assert (out_dir / "tuning_report.md").is_file()
+
+
+def test_expanded_ema_optimized_waveform_and_snr_equivalence(tmp_path: Path) -> None:
+    _, manifest = _write_synthetic_manifests(tmp_path, n_train=1, n_val=1)
+    difference = verify_dsp_tuning_equivalence(
+        read_jsonl(manifest), STFTConfig(), BoundedAudioCache(),
+        temporal_smoothing_values=(0.0, .3, .5, .7, .9),
+    )
+    assert difference <= 1e-6
+
+
+def test_expanded_grid_and_frozen_config_record_ema(tmp_path: Path, monkeypatch) -> None:
+    from speech_enhancement.expanded import dsp_tuning
+
+    # Exercise a tiny grid in Cloud. The real validation search is a local task.
+    for name, values in (("SS_ALPHAS", (1.5,)), ("SS_BETAS", (.02,)),
+                         ("WIENER_FLOORS", (.1,)), ("LOW_ENERGY_FRACTIONS", (.2,))):
+        monkeypatch.setattr(dsp_tuning, name, values)
+    _, manifest = _write_synthetic_manifests(tmp_path, n_train=1, n_val=1)
+    output = tmp_path / "dsp_tuning"
+    candidates = (0.0, .7)
+    result = run_dsp_grid_search(manifest, output, log=lambda _: None, temporal_smoothing_values=candidates)
+    for method in ("spectral_subtraction", "wiener"):
+        with (output / f"{method}_grid.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        assert {float(row["temporal_smoothing"]) for row in rows} == set(candidates)
+        assert all(row["n_failures"] == "0" for row in rows)
+        assert result[f"best_{method}"]["temporal_smoothing"] in candidates
+    generate_dsp_tuning_plots(output)
+    assert (output / "dsp_tuning_plots.png").stat().st_size > 0
+
+    manifests = tmp_path / "manifests"
+    manifests.mkdir()
+    (manifests / "test_manifest.jsonl").write_text("{}", encoding="utf-8")
+    for method in ("magnitude", "complex"):
+        directory = tmp_path / method
+        directory.mkdir()
+        write_json(directory / "validation_results.json", {
+            "best_checkpoint_path": str(directory), "weights_sha256": "fixture", "best_epoch": 0,
+            "best_validation": {"validation_mean_snr_improvement": 0},
+        })
+    frozen = write_frozen_benchmark_config(tmp_path / "frozen.json", tmp_path, tmp_path)
+    assert frozen["benchmark_executed"] is False
+    for method in ("spectral_subtraction", "wiener"):
+        expected = json.loads((output / f"best_{method}.json").read_text())["best_config"]["temporal_smoothing"]
+        assert frozen["methods"][method]["temporal_smoothing"] == expected

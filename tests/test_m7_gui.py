@@ -321,3 +321,45 @@ def test_complex_gui_opt_in_checkpoint_isolation_and_processing(window, wav, che
     exported, rate = sf.read(output, dtype="float32")
     assert rate == 16000
     np.testing.assert_array_equal(exported, window.result.audio.samples)
+
+
+def test_dsp_ema_edit_invalidates_results_and_is_saved_per_method(window, wav, tmp_path):
+    from speech_enhancement.registry import builtin_methods
+
+    catalog = builtin_methods()
+    key = "temporal_smoothing"
+    window.load_input(wav)
+    wait_until(lambda: not window.is_busy)
+    assert not any(key in {p.key for p in catalog[method].parameters} for method in
+                   ("neural_spectral_masking", "neural_complex_masking"))
+    for method, coefficient in (("spectral_subtraction", .7), ("wiener", .3)):
+        window.method_combo.setCurrentIndex(window.method_combo.findData(method))
+        editor = window.parameters.editors[key]
+        assert (editor.value(), editor.minimum(), editor.maximum(), editor.singleStep()) == (0, 0, .99, .01)
+        assert editor.decimals() >= 2 and "musical noise" in editor.toolTip()
+        window.start_enhancement()
+        wait_until(lambda: not window.is_busy)
+        assert window.result is not None, window.status_label.text()
+        before = window.result.audio.samples.copy()
+        editor.setValue(coefficient)
+        assert window.result is None and not window.play_enhanced.isEnabled()
+        assert not window.export_button.isEnabled()
+        window.start_enhancement()
+        wait_until(lambda: not window.is_busy)
+        assert window.result is not None, window.status_label.text()
+        assert not np.array_equal(window.result.audio.samples, before)
+        assert window.result.diagnostics["configuration"][key] == coefficient
+        expected = catalog[method].build({key: coefficient}).enhance(window.loaded.audio)
+        np.testing.assert_array_equal(window.result.audio.samples, expected.audio.samples)
+
+    window.play_enhanced.click()
+    assert window._playback.calls[-1] == "enhanced"
+    output = tmp_path / "wiener-ema.wav"
+    window.export_output(output)
+    wait_until(lambda: not window.is_busy)
+    samples, rate = sf.read(output, dtype="float32")
+    assert rate == 16000
+    np.testing.assert_array_equal(samples, window.result.audio.samples)
+    for method, coefficient in (("spectral_subtraction", .7), ("wiener", .3)):
+        window.method_combo.setCurrentIndex(window.method_combo.findData(method))
+        assert window.parameters.editors[key].value() == coefficient

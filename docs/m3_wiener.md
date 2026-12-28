@@ -57,7 +57,7 @@ P_speech_hat được tính từ noisy/profile, không phải clean speech. Nó 
 
 Power giữ convention magnitude-scaled STFT M1/M2, không phải PSD đã hiệu chuẩn theo power/Hz. Nếu cùng một hệ số chuyển đổi power→PSD áp dụng cho cả tử/mẫu tại từng frequency thì hệ số đó triệt tiêu trong tỷ lệ; không tự gắn đơn vị power/Hz cho các arrays hiện tại.
 
-Không temporal smoothing (làm mượt qua các frames) trong baseline này. Instantaneous periodogram-like power có variance cao; noise estimator cũng kế thừa assumptions/selection bias M2. Gain còn phụ thuộc dữ liệu và có floor, nên toàn pipeline không phải fixed LTI Wiener lý tưởng với true stationary spectra. Không claim MMSE optimality hoặc quality improvement tổng quát.
+Baseline Wiener tắt temporal smoothing. Các lần chạy mới có thể bật [EMA gain theo thời gian](temporal_gain_smoothing.md). Instantaneous periodogram-like power có variance cao; noise estimator cũng kế thừa assumptions/selection bias M2. Gain còn phụ thuộc dữ liệu và có floor, nên toàn pipeline không phải fixed LTI Wiener lý tưởng với true stationary spectra. Không claim MMSE optimality hoặc quality improvement tổng quát.
 
 ### Gain floor và zero-power policy
 

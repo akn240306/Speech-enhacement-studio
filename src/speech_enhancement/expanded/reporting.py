@@ -308,17 +308,23 @@ def generate_dsp_tuning_plots(tuning_dir: Path) -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(11, 8))
 
+    # Slice each response curve at its method's best EMA, including legacy CSVs.
+    best_ss_ema = float(ss_rows[0].get("temporal_smoothing", 0.0))
+    best_w_ema = float(w_rows[0].get("temporal_smoothing", 0.0))
+    ss_slice = [r for r in ss_rows if float(r.get("temporal_smoothing", 0.0)) == best_ss_ema]
+    w_slice = [r for r in w_rows if float(r.get("temporal_smoothing", 0.0)) == best_w_ema]
+
     # SS: mean ΔSNR by alpha (grouped by beta for best lef)
     best_lef_ss = float(ss_rows[0]["low_energy_fraction"])
     betas = sorted({float(r["beta"]) for r in ss_rows})
     alphas = sorted({float(r["alpha"]) for r in ss_rows})
     for b in betas:
         ys = [
-            float(next(r["mean_snr_improvement_db"] for r in ss_rows if float(r["alpha"]) == a and float(r["beta"]) == b and float(r["low_energy_fraction"]) == best_lef_ss))
+            float(next(r["mean_snr_improvement_db"] for r in ss_slice if float(r["alpha"]) == a and float(r["beta"]) == b and float(r["low_energy_fraction"]) == best_lef_ss))
             for a in alphas
         ]
         axes[0, 0].plot(alphas, ys, marker="o", label=f"beta={b}")
-    axes[0, 0].set_title(f"Spectral Subtraction: alpha vs ΔSNR (lef={best_lef_ss})")
+    axes[0, 0].set_title(f"Spectral Subtraction: alpha vs ΔSNR (lef={best_lef_ss}, EMA={best_ss_ema})")
     axes[0, 0].set_xlabel("alpha")
     axes[0, 0].set_ylabel("Mean ΔSNR (dB)")
     axes[0, 0].legend(fontsize=8)
@@ -336,18 +342,18 @@ def generate_dsp_tuning_plots(tuning_dir: Path) -> None:
     floors = sorted({float(r["gain_floor"]) for r in w_rows})
     for lef in lefs:
         ys = [
-            float(next(r["mean_snr_improvement_db"] for r in w_rows if float(r["gain_floor"]) == gf and float(r["low_energy_fraction"]) == lef))
+            float(next(r["mean_snr_improvement_db"] for r in w_slice if float(r["gain_floor"]) == gf and float(r["low_energy_fraction"]) == lef))
             for gf in floors
         ]
         axes[1, 0].plot(floors, ys, marker="o", label=f"lef={lef}")
-    axes[1, 0].set_title("Wiener: gain_floor vs Mean ΔSNR")
+    axes[1, 0].set_title(f"Wiener: gain_floor vs Mean ΔSNR (EMA={best_w_ema})")
     axes[1, 0].set_xlabel("gain_floor")
     axes[1, 0].set_ylabel("Mean ΔSNR (dB)")
     axes[1, 0].legend(fontsize=8)
 
     # Top 10 SS vs Top 10 Wiener ranked
     axes[1, 1].plot(range(1, min(15, len(ss_rows)) + 1), [float(r["mean_snr_improvement_db"]) for r in ss_rows[:15]], marker="o", label="SS top 15")
-    axes[1, 1].plot(range(1, len(w_rows) + 1), [float(r["mean_snr_improvement_db"]) for r in w_rows], marker="s", label="Wiener all 15")
+    axes[1, 1].plot(range(1, min(15, len(w_rows)) + 1), [float(r["mean_snr_improvement_db"]) for r in w_rows[:15]], marker="s", label="Wiener top 15")
     axes[1, 1].set_title("Ranked Configs: Mean Val ΔSNR")
     axes[1, 1].set_xlabel("Rank")
     axes[1, 1].set_ylabel("Mean ΔSNR (dB)")
@@ -390,6 +396,7 @@ def write_frozen_benchmark_config(
                 "beta": best_ss["best_config"]["beta"],
                 "low_energy_fraction": best_ss["best_config"]["low_energy_fraction"],
                 "min_valid_frames": best_ss["best_config"]["min_valid_frames"],
+                "temporal_smoothing": best_ss["best_config"].get("temporal_smoothing", 0.0),
                 "validation_mean_snr_improvement_db": best_ss["best_config"]["mean_snr_improvement_db"],
             },
             "wiener": {
@@ -397,6 +404,7 @@ def write_frozen_benchmark_config(
                 "gain_floor": best_w["best_config"]["gain_floor"],
                 "low_energy_fraction": best_w["best_config"]["low_energy_fraction"],
                 "min_valid_frames": best_w["best_config"]["min_valid_frames"],
+                "temporal_smoothing": best_w["best_config"].get("temporal_smoothing", 0.0),
                 "validation_mean_snr_improvement_db": best_w["best_config"]["mean_snr_improvement_db"],
             },
             "neural_spectral_masking": {
