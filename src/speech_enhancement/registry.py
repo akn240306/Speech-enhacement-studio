@@ -119,6 +119,7 @@ def _subtraction(parameters: Mapping[str, object]) -> Denoiser:
     from .noise.estimation import NoiseEstimationConfig
     return SpectralSubtractionDenoiser(SpectralSubtractionConfig(
         alpha=parameters["alpha"], beta=parameters["beta"],
+        temporal_smoothing=parameters["temporal_smoothing"],
         noise=NoiseEstimationConfig(parameters["low_energy_fraction"], parameters["min_valid_frames"]),
     ))
 
@@ -128,6 +129,7 @@ def _wiener(parameters: Mapping[str, object]) -> Denoiser:
     from .noise.estimation import NoiseEstimationConfig
     return WienerDenoiser(WienerConfig(
         gain_floor=parameters["gain_floor"],
+        temporal_smoothing=parameters["temporal_smoothing"],
         noise=NoiseEstimationConfig(parameters["low_energy_fraction"], parameters["min_valid_frames"]),
     ))
 
@@ -171,16 +173,23 @@ def builtin_methods() -> dict[str, MethodSpec]:
         ParameterSpec("min_valid_frames", "Số frame đầy đủ tối thiểu", "int", 5, 1, 10000,
                       help="Automatic mode: đây là ngưỡng kỹ thuật, không bảo đảm chất lượng estimate."),
     )
+    smoothing = ParameterSpec(
+        "temporal_smoothing", "Temporal smoothing (EMA)", "float", 0.0, 0.0, 0.99,
+        help="0 tắt EMA. Giá trị lớn làm gain đổi chậm hơn giữa các khung STFT, có thể giảm "
+             "musical noise nhưng cũng có thể làm yếu đầu âm tiết hoặc giữ lại nhiễu.",
+    )
     methods = (
         MethodSpec("spectral_subtraction", "Spectral Subtraction", _subtraction, (
             ParameterSpec("alpha", "Mức trừ nhiễu α", "float", 1.0, 0, 100),
             ParameterSpec("beta", "Sàn power β", "float", 0.02, 0, 1,
                           help="Phần noisy power tối thiểu giữ lại; amplitude floor là sqrt(β)."),
+            smoothing,
             *noise,
         )),
         MethodSpec("wiener", "Wiener", _wiener, (
             ParameterSpec("gain_floor", "Sàn amplitude gain", "float", math.sqrt(0.02), 0, 1,
                           help="Nhân trực tiếp vào magnitude; không phải power floor của M2."),
+            smoothing,
             *noise,
         )),
         MethodSpec("neural_spectral_masking", "Neural Spectral Masking", _neural, (

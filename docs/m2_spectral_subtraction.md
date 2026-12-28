@@ -72,7 +72,7 @@ X_modified[k,t] = G[k,t] × X_noisy[k,t]
 
 Mỗi gain nằm trong [0,1], nhưng không suy ra mọi sample output đều nhỏ hơn input tương ứng. iSTFT chồng-cộng các frames, và STFT tính lại trên output cũng không bắt buộc bằng từng ô X_modified do tính nhất quán của phép phân tích/tổng hợp có overlap.
 
-Spectral floor tránh triệt hoàn toàn nhiều ô, nhưng vẫn giữ lại noise. Việc gain thay đổi rời rạc theo thời gian/tần số có thể tạo **musical noise**, nghe như các tone nhỏ bật/tắt. Noise estimate lẫn speech hoặc alpha lớn có thể làm mất speech. M2 chưa thêm smoothing hay cơ chế loại musical noise riêng.
+Spectral floor tránh triệt hoàn toàn nhiều ô, nhưng vẫn giữ lại noise. Việc gain thay đổi rời rạc theo thời gian/tần số có thể tạo **musical noise**, nghe như các tone nhỏ bật/tắt. Noise estimate lẫn speech hoặc alpha lớn có thể làm mất speech. Baseline M2 tắt smoothing. Có thể bật [EMA gain theo thời gian](temporal_gain_smoothing.md) trong các lần chạy mới.
 
 Nguồn nền tảng: [Boll, 1979 — Suppression of Acoustic Noise in Speech Using Spectral Subtraction](https://course.ece.cmu.edu/~ece491/homework/Boll79.pdf). Bài gốc trình bày magnitude subtraction và các bước xử lý residual noise. M2 là **baseline power-domain với noisy-power-relative floor của dự án**, không phải exact reproduction của toàn bộ bài gốc.
 

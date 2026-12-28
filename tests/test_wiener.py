@@ -50,7 +50,7 @@ def test_default_floor_matches_m2_amplitude_floor():
     assert WienerConfig().gain_floor == math.sqrt(0.02)
     config = WienerConfig()
     assert config.to_dict()["gain_floor_domain"] == "amplitude"
-    assert config.to_dict()["temporal_smoothing"] == "none"
+    assert config.to_dict()["temporal_smoothing"] == 0.0
 
 
 def test_gain_bounds_monotonicity_and_phase():

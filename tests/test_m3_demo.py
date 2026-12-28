@@ -11,11 +11,15 @@ import soundfile as sf
 SCRIPT = Path(__file__).resolve().parents[1] / "examples/m3_compare_dsp.py"
 
 
-@pytest.mark.parametrize("mode", ["automatic", "manual"])
-def test_shared_input_demo_and_no_overwrite(tmp_path, mode):
+@pytest.mark.parametrize("mode, ss_smoothing, w_smoothing",
+                         [("automatic", 0., 0.), ("manual", 0., 0.), ("automatic", .7, .5)])
+def test_shared_input_demo_and_no_overwrite(tmp_path, mode, ss_smoothing, w_smoothing):
     output = tmp_path / "new output"
     command = [sys.executable, str(SCRIPT), "--noise-mode", mode,
                "--gain-floor", "0.2", "--output-dir", str(output)]
+    if ss_smoothing or w_smoothing:
+        command += ["--subtraction-temporal-smoothing", str(ss_smoothing),
+                    "--wiener-temporal-smoothing", str(w_smoothing)]
     run = subprocess.run(command, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
     report = json.loads((output / "metadata.json").read_text())
@@ -25,6 +29,8 @@ def test_shared_input_demo_and_no_overwrite(tmp_path, mode):
     assert set(methods) == {"spectral_subtraction", "wiener"}
     assert methods["spectral_subtraction"]["configuration"]["beta"] == pytest.approx(0.04)
     assert methods["wiener"]["configuration"]["gain_floor"] == 0.2
+    assert methods["spectral_subtraction"]["configuration"]["temporal_smoothing"] == ss_smoothing
+    assert methods["wiener"]["configuration"]["temporal_smoothing"] == w_smoothing
     assert (methods["spectral_subtraction"]["diagnostics"]["noise_estimation"]
             == methods["wiener"]["diagnostics"]["noise_estimation"])
     assert methods["wiener"]["diagnostics"]["noise_estimation"]["mode"] == mode

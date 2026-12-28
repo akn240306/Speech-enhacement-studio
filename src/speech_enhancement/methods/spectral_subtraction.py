@@ -11,6 +11,7 @@ from numpy.typing import NDArray
 from ..core.contracts import AudioBuffer, EnhancementResult, validate_audio_buffer
 from ..noise.estimation import NoiseEstimationConfig, estimate_noise_power
 from ..transforms.stft import STFTConfig, istft, stft
+from .gain_smoothing import temporal_gain_smoothing, validate_temporal_smoothing
 
 
 def _validate_parameters(alpha: float, beta: float) -> None:
@@ -33,6 +34,7 @@ class SpectralSubtractionConfig:
     noise: NoiseEstimationConfig = field(default_factory=NoiseEstimationConfig)
     alpha: float = 1.0
     beta: float = 0.02
+    temporal_smoothing: float = 0.0
 
     def __post_init__(self) -> None:
         if not isinstance(self.stft, STFTConfig):
@@ -42,10 +44,12 @@ class SpectralSubtractionConfig:
         _validate_parameters(self.alpha, self.beta)
         object.__setattr__(self, "alpha", float(self.alpha))
         object.__setattr__(self, "beta", float(self.beta))
+        object.__setattr__(self, "temporal_smoothing", validate_temporal_smoothing(self.temporal_smoothing))
 
     def to_dict(self) -> dict[str, object]:
         return {
             "alpha": self.alpha, "beta": self.beta,
+            "temporal_smoothing": self.temporal_smoothing,
             "subtraction_domain": "power", "floor_reference": "noisy_power",
             "stft": self.stft.to_dict(), "noise_estimation": self.noise.to_dict(),
         }
@@ -142,6 +146,8 @@ class SpectralSubtractionDenoiser:
             np.abs(transformed.spectrum) ** 2, estimate.power,
             alpha=config.alpha, beta=config.beta,
         )
+        if config.temporal_smoothing:
+            gain = temporal_gain_smoothing(gain, config.temporal_smoothing)
         # Gain thực, không âm: giảm magnitude và giữ phase noisy ở ô còn khác 0.
         # Giữ cả frame biên cho reconstruction; chỉ estimator bỏ frame padding.
         output = istft(transformed, spectrum=gain * transformed.spectrum)

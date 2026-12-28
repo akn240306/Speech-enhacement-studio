@@ -54,6 +54,25 @@ def test_synthetic_actual_dsp_runner(tmp_path):
     assert rows[0].snr_improvement_db.value == pytest.approx(0, abs=1e-12)
 
 
+def test_ema_benchmark_config_and_snapshots(tmp_path):
+    root = tmp_path / "data"
+    fake_dataset(root)
+    legacy = json.loads((SCRIPT.parents[1] / "configs/evaluation_pilot.json").read_text())
+    _, defaults = composition.build_methods(None, legacy["method_parameters"])
+    values = {"spectral_subtraction": .7, "wiener": .5}
+    for method in values:
+        assert defaults[method]["temporal_smoothing"] == 0.0
+        legacy["method_parameters"][method]["temporal_smoothing"] = values[method]
+    restored = json.loads(json.dumps(legacy))["method_parameters"]
+    methods, configs = composition.build_methods(None, restored)
+    rows = run_benchmark(composition.load_cases(root, "validation", 0), methods, method_configs=configs)
+    for row in rows:
+        assert row.status == "ok"
+        if row.method_id in values:
+            assert row.method_config["temporal_smoothing"] == values[row.method_id]
+            assert methods[row.method_id].config.temporal_smoothing == values[row.method_id]
+
+
 def test_loader_rejects_corruption_and_path_escape(tmp_path):
     root = tmp_path / "data"
     row = fake_dataset(root)

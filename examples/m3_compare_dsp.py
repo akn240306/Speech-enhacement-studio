@@ -52,6 +52,10 @@ def main() -> None:
     parser.add_argument("--sample-rate", type=int, default=16000)
     parser.add_argument("--gain-floor", type=float, default=DEFAULT_GAIN_FLOOR,
                         help="Common amplitude floor; subtraction uses beta=gain_floor**2, alpha=1.")
+    parser.add_argument("--subtraction-temporal-smoothing", type=float, default=0.0,
+                        help="Spectral Subtraction EMA coefficient in [0, 1).")
+    parser.add_argument("--wiener-temporal-smoothing", type=float, default=0.0,
+                        help="Wiener EMA coefficient in [0, 1).")
     parser.add_argument("--low-energy-fraction", type=float, default=0.2)
     parser.add_argument("--min-valid-frames", type=int, default=5)
     parser.add_argument("--seed", type=int, default=0)
@@ -67,10 +71,12 @@ def main() -> None:
         transform_config = STFTConfig(sample_rate=args.sample_rate)
         noise_config = NoiseEstimationConfig(args.low_energy_fraction, args.min_valid_frames)
         wiener_config = WienerConfig(stft=transform_config, noise=noise_config,
-                                     gain_floor=args.gain_floor)
+                                     gain_floor=args.gain_floor,
+                                     temporal_smoothing=args.wiener_temporal_smoothing)
         subtraction_config = SpectralSubtractionConfig(
             stft=transform_config, noise=noise_config,
             alpha=1.0, beta=wiener_config.gain_floor ** 2,
+            temporal_smoothing=args.subtraction_temporal_smoothing,
         )
         # Đây là composition: tạo instances thật ở bên ngoài vòng gọi chung.
         # Không cần registry hoặc base class ép mọi algorithm dùng STFT.

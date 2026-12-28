@@ -52,6 +52,8 @@ def main() -> None:
     parser.add_argument("--sample-rate", type=int, default=16000)
     parser.add_argument("--alpha", type=float, default=1.0)
     parser.add_argument("--beta", type=float, default=0.02, help="Floor fraction of noisy POWER.")
+    parser.add_argument("--temporal-smoothing", type=float, default=0.0,
+                        help="EMA coefficient for amplitude gain in [0, 1); 0 disables smoothing.")
     parser.add_argument("--low-energy-fraction", type=float, default=0.2)
     parser.add_argument("--min-valid-frames", type=int, default=5)
     parser.add_argument("--seed", type=int, default=0)
@@ -69,6 +71,7 @@ def main() -> None:
             stft=STFTConfig(sample_rate=args.sample_rate),
             noise=NoiseEstimationConfig(args.low_energy_fraction, args.min_valid_frames),
             alpha=args.alpha, beta=args.beta,
+            temporal_smoothing=args.temporal_smoothing,
         )
         profile = None
         profile_source = None

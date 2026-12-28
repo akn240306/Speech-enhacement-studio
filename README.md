@@ -209,6 +209,10 @@ Các API chính:
 | `speech_enhancement.ml.training` | train (CPU, train/validation only) |
 | `speech_enhancement.methods.neural` | NeuralSpectralMaskDenoiser |
 
+### Làm mượt gain theo thời gian
+
+Spectral Subtraction và Wiener có tùy chọn **Temporal smoothing (EMA)**, mặc định tắt. Xem [công thức, GUI, CLI và tuning trên validation](docs/temporal_gain_smoothing.md).
+
 ### Chạy M4 — desktop app
 
 Sau activation environment hiện có:
